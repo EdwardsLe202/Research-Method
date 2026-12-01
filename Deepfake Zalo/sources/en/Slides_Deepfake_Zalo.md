@@ -47,7 +47,7 @@ Existing models already combine face and voice. Performance under changing call 
 
 Estimate video and audio quality separately and give more weight to the clearer stream. The possible outputs are **Genuine**, **Suspicious** and **Cannot verify**. Use **Cannot verify** when both streams are too poor.
 
-Visual: three Zalo interface mockups with illustrative scores.
+Visual: one Zalo call-flow mockup showing active protection, a verification check and a video manipulation warning.
 
 ## Slide 5 – Research questions and hypotheses
 

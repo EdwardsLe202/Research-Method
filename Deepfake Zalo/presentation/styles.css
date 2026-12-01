@@ -233,16 +233,15 @@ tbody tr:nth-child(even) { background: #eef3fa; }
 .design-details { font-size: 20px; }
 .design-details .labeled-rows li { padding-block: 8px; }
 .design-details .proposed-design { margin-top: 16px; }
-.call-mockups { align-self: center; }
-.call-mockups > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.call-mockups img {
+.call-flow { align-self: center; }
+.call-flow img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid #708cb1;
-  border-radius: 17px;
+  border-radius: 12px;
 }
-.call-mockups figcaption { margin-top: 12px; color: #c4d6f0; font-size: 17px; text-align: center; }
+.call-flow figcaption { margin-top: 12px; color: #c4d6f0; font-size: 17px; text-align: center; }
 .labeled-rows { list-style: none; padding: 0; }
 .labeled-rows li {
   display: grid;
@@ -383,8 +382,7 @@ html:not(.presentation-ready) .slide { margin: 16px auto; }
   .statistics dt { font-size: clamp(18px, 5.5vw, 30px); }
   .statistics dd { font-size: 14px; }
   .call-figure img { width: min(230px, 77%); }
-  .call-mockups > div { gap: 7px; }
-  .call-mockups img { border-radius: 10px; }
+  .call-flow img { border-radius: 8px; }
   .detector-steps { grid-auto-flow: row; gap: 7px; margin-top: 0; }
   .analysis-steps { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 15px; }
   .analysis-steps li { font-size: 18px; }
