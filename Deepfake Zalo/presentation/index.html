@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Research Method presentation on on-device deepfake detection in Zalo video calls.">
-  <title>Deepfake Detection and Warning Systems for Zalo Video Calls</title>
+  <meta name="description" content="A Research Methods presentation on quality-aware face and voice deepfake detection for Zalo video calls.">
+  <title>Quality-Aware Deepfake Detection for Zalo Video Calls</title>
   <link rel="stylesheet" href="styles.css">
   <script src="presentation.js" defer></script>
 </head>
@@ -19,273 +19,440 @@
   </header>
   <main class="stage" aria-label="Presentation">
     <div class="deck">
-<article class="slide slide-01 dark" id="slide-1" data-title="Title" aria-label="Title">
-    
-    <div class="slide-body">
-<div class="hero-copy">
-  <div class="course"><img class="zalo-icon" src="assets/zalo-icon.png" alt="Zalo" width="192" height="192"> Research Method</div>
-  <h1>Deepfake Detection<br> and Warning Systems<br> <em>for Zalo Video Calls</em></h1>
-  <p class="hero-subtitle">An on-device, default-on,<br> privacy-preserving approach</p>
-  <p class="cover-meta">Group and members ____________________ <span>Date __________</span></p>
-</div>
-<figure class="hero-figure">
-  <div class="target-grid" aria-hidden="true"></div>
-  <div class="cover-phone">
-    <img src="assets/Zalo%20Video%20Call%20Deepfake%20Detection-1.png" alt="Concept screen of a Zalo video call with live deepfake screening" width="941" height="1672">
-  </div>
-  <figcaption>Concept mockup with an illustrative score</figcaption>
-</figure></div>
-    
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:10</p><p>Good morning, teacher and everyone. Our topic is <strong>deepfake detection and warning systems for Zalo video calls</strong>: running on the phone, on by default, and privacy-preserving.</p></template>
-  </article>
-<article class="slide slide-02" id="slide-2" data-title="Presentation outline" aria-labelledby="title-2">
-    <header class="slide-header"><h2 id="title-2">Presentation outline</h2></header>
-    <div class="slide-body"><div class="agenda"><section class=""><h3>Part I: Introduction</h3><ol class=""><li>Background &amp; motivation</li><li>Related work &amp; research gap</li><li>Solution directions &amp; our choice</li><li>Proposed approach</li><li>Research questions, objectives &amp; hypotheses</li></ol></section><section class=""><h3>Part II: Research Methodology</h3><ol class=""><li>Research Approach</li><li>Data Collection Methods</li><li>Sampling Strategy</li><li>Data Analysis Techniques</li><li>Validity and Reliability</li><li>Justification of Methodology</li></ol></section></div><p class="agenda-close">Summary, contributions, limitations and Q&amp;A</p></div>
-    <span class="slide-index" aria-hidden="true">02</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:10</p><p>We have two parts: the <strong>Introduction</strong>, ending with our research questions, and the <strong>Research Methodology</strong>, with its six decisions. Then a short summary.</p></template>
-  </article>
-<article class="slide slide-03" id="slide-3" data-title="The risk of deepfakes in live calls" aria-labelledby="title-3">
-  <div class="slide-body">
-    <figure class="scenario">
-      <img class="scenario-feed" src="assets/video%20call%20zalo.png" alt="Illustrative Zalo call with two people on screen" width="941" height="1672">
-    </figure>
-    <div class="context-copy">
-      <header class="slide-header">
-        <p>Part I / Introduction</p>
-        <h2 id="title-3">The risk of deepfakes in live calls</h2>
-      </header>
-      <section class="scenario-copy">
-        <h3>A familiar face asks for an urgent transfer</h3>
-        <p>Scammers can impersonate a relative, supervisor or police officer using a synthetic face and voice in a live call.</p>
-      </section>
-      <section class="context-reasons">
-        <h3>Why focus on Zalo?</h3>
-        <ul class="accent-list">
-          <li>Zalo is widely used in Vietnam, where police have warned about impersonation scams.</li>
-          <li>Real-time manipulation makes video calls less reliable as a way to verify identity.</li>
-          <li>The study examines whether an in-call warning can flag suspicious media while the user is still talking.</li>
-        </ul>
-      </section>
-      <div class="takeaway">The warning needs to reach the user during the call.</div>
-    </div>
-  </div>
-    <span class="slide-index" aria-hidden="true">03</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:40</p><p>Imagine your mother video-calls you on Zalo and asks for money urgently. You see her face, you hear her voice, and you transfer. But it was a deepfake.</p><p>Today, fake faces and voices can be generated <strong>in real time</strong> during a live call. Scammers in Vietnam use this to pose as relatives, bosses or police. Zalo, with over seventy million monthly users, is the main target. It already uses AI in calls for captions and translation, but it has no deepfake warning. So users need help <strong>during</strong> the call itself. This is the territory of our study.</p><p class="note-source"><strong>Source check:</strong> The draft script’s monthly user estimate and Zalo call-feature claims are pending verification.</p></template>
-  </article>
-<article class="slide slide-04" id="slide-4" data-title="Related work and research gaps" aria-labelledby="title-4">
-    <header class="slide-header"><p>Part I / Introduction</p><h2 id="title-4">Related work and research gaps</h2></header>
-    <div class="slide-body"><table class="related"><colgroup><col style="width:25%"><col style="width:33%"><col style="width:42%"></colgroup><thead><tr><th scope="col">Existing work</th><th scope="col">Examples</th><th scope="col">Limitation</th></tr></thead><tbody><tr><th scope="row">Offline detectors</th><td>FaceForensics++, Celeb-DF, LipForensics, FakeAVCeleb</td><td>Accuracy drops on <strong>compressed</strong> calls and <strong>unseen</strong> fakes</td></tr><tr><th scope="row">Real-time, enterprise</th><td>Pindrop, Teams partners (e.g. Resemble Detect), Zoom RTMS</td><td>Server-side tools for business meetings</td></tr><tr><th scope="row">Research prototypes</th><td>DeepSFU (CU Boulder, 2026), Fraunhofer SIT (2026)</td><td>Proofs of concept on servers or desktops</td></tr><tr><th scope="row">Consumer app</th><td>Trend Micro ScamCheck</td><td><strong>Manual start</strong>, notification only</td></tr><tr><th scope="row">Built into the phone</th><td>Honor AI Deepfake Detection (Honor phones)</td><td>Manual start each call, Honor only, no public evaluation</td></tr></tbody></table>
-<h3 class="table-follow">Research gaps</h3>
-<div class="triplet">
-  <p><strong>On-device detection</strong><span>Limited research on ordinary phones</span></p>
-  <p><strong>Default-on feasibility</strong><span>Limited evidence on speed, call quality and battery</span></p>
-  <p><strong>Vietnamese call data</strong><span>Limited data on deepfakes after Zalo compression</span></p>
-</div></div>
-    <span class="slide-index" aria-hidden="true">04</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:40</p><p>Offline detectors lose accuracy on compressed calls and on new kinds of fakes. Real-time detection <strong>does exist</strong>: Pindrop, Microsoft Teams partners and a Zoom blueprint. But these run <strong>on servers</strong>, for business meetings. Research prototypes from CU Boulder and Fraunhofer are still proof-of-concept and not on phones, and Trend Micro ScamCheck must be started by hand. Honor phones even have a built-in detector, but it must also be started on each call and exists only on Honor phones.</p><p>This is the niche our research targets: little work on <strong>on-device</strong> detection for ordinary phone users, little evidence that it can stay <strong>on all the time</strong>, and no Zalo-compressed Vietnamese data.</p></template>
-  </article>
-<article class="slide slide-05" id="slide-5" data-title="Comparing four detection approaches" aria-labelledby="title-5">
-    <header class="slide-header"><p>Part I / Introduction</p><h2 id="title-5">Comparing four detection approaches</h2></header>
-    <div class="slide-body"><table class="solutions"><colgroup><col style="width:35%"><col style="width:12%"><col style="width:12%"><col style="width:16%"><col style="width:25%"></colgroup><thead><tr><th scope="col">Direction</th><th scope="col">Privacy</th><th scope="col">Real-time</th><th scope="col">Feasibility</th><th scope="col">Value for users</th></tr></thead><tbody><tr><th scope="row"><strong>1.</strong> Upload a video, check on a server</th><td>No</td><td>No</td><td>Yes</td><td>Low</td></tr><tr><th scope="row"><strong>2.</strong> Send live clips to a server</th><td>Limited</td><td>Yes</td><td>Yes</td><td>Medium</td></tr><tr><th scope="row"><strong>3.</strong> Separate app capturing the screen</th><td>Yes</td><td>Yes</td><td>Android; limited iOS</td><td>Medium (manual start)</td></tr><tr class="selected"><th scope="row"><strong>4. Built into Zalo, on-device and on by default</strong></th><td>Yes</td><td>Yes</td><td>Needs Zalo</td><td><strong>High</strong></td></tr></tbody></table>
-<div class="two-column solution-rationale">
-  <section><h3>Why default-on?</h3><p>People rarely change defaults. Built-in detection could reach users who would otherwise leave protection off <span class="muted">(Johnson &amp; Goldstein, 2003).</span></p></section>
-  <section><h3>What must hold?</h3><p>Zalo would use decoded video and call audio directly. The detector must run with few false alarms and minimal impact on call quality.</p></section>
-</div>
-<p class="foot">Stakeholder <strong>Zalo (VNG)</strong><span>Target users <strong>People in Zalo video calls</strong></span></p></div>
-    <span class="slide-index" aria-hidden="true">05</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:50</p><p>Now we occupy that niche. We considered <strong>four directions</strong>. One: upload a video to be checked, which is too late during a call. Two: send live clips to a server, so private call data leaves the phone. Three: a separate app that captures the screen. It works on Android, but the user must give permission every session, so they have to remember to start it. Four: detection <strong>built into Zalo, on the phone, and on by default</strong>.</p><p>We choose four. It is like <strong>antivirus on a computer</strong>: essential protection should not depend on the user, because the most vulnerable people do not know they need it. The price is that the detector must be <strong>light</strong> and <strong>rarely raise false alarms</strong>. That becomes our second research question, and our stakeholder is Zalo.</p></template>
-  </article>
-<article class="slide slide-06 dark" id="slide-6" data-title="Proposed detection and warning system" aria-labelledby="title-6">
-    <header class="slide-header"><p>Part I / Introduction</p><h2 id="title-6">Proposed detection and warning system</h2></header>
-    <div class="slide-body">
-<div class="phase-row">
-  <section><h3>Phase 1 / Research prototype</h3><p>Android video via permitted screen capture. Recorded clips for audio tests and iPhone model benchmarks.</p></section>
-  <section><h3>Phase 2 / Proposed Zalo integration</h3><p>Run the detector directly in Zalo’s call pipeline, with access to video frames and audio.</p></section>
-</div>
-<div class="architecture">
-  <section>
-    <h3>Detection pipeline</h3>
-    <ol class="pipeline">
-      <li><strong>Track the face</strong><span>Sample 3–5 FPS from 30 FPS video</span></li>
-      <li><strong>Stage 1 / Always on</strong><span>MobileNetV3-Small or EfficientNet-Lite0</span></li>
-      <li><strong>Stage 2 / When suspicious</strong><span>MobileViT-XS and AASIST-L audio model</span></li>
-      <li><strong>Estimate risk</strong><span>Accumulate the score over several seconds</span></li>
-    </ol>
-  </section>
-  <section class="risk-states">
-    <h3>Proposed in-call warnings</h3>
-    <dl>
-      <div><dt class="normal">Normal</dt><dd>Small shield icon</dd></div>
-      <div><dt class="caution">Suspicious</dt><dd>Yellow banner</dd></div>
-      <div><dt class="danger">High risk</dt><dd>Red overlay and vibration</dd></div>
-    </dl>
-    <p>“This video may contain AI-manipulated media.”</p>
-  </section>
-</div>
-<div class="targets"><b>Design targets</b><span>&lt; 20M parameters</span><span>INT8</span><span>&lt; 30 MB</span><span>&lt; 100 ms per frame</span></div>
-<p class="foot">Scope: identity impersonation. The score estimates risk.</p></div>
-    <span class="slide-index" aria-hidden="true">06</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:45</p><p>We work in two phases. <strong>Phase one</strong> is a research prototype that needs no help from Zalo: an Android app captures the call video and runs the detector on the phone. <strong>Phase two</strong> is a proposed design that puts the same detector inside Zalo&#x27;s own call pipeline.</p><p>The detector checks only three to five frames per second. A <strong>tiny model</strong> runs all the time, and a <strong>stronger model</strong> takes over only when something looks suspicious. The risk score builds up over several seconds. The warning appears <strong>right on the call screen</strong>, on top of the video, so the user sees it while still talking. It says the video <em>may</em> be manipulated, never that the person <em>is</em> fake.</p></template>
-  </article>
-<article class="slide slide-07 dark" id="slide-7" data-title="Normal-state concept mockups" aria-labelledby="title-7">
-  <header class="slide-header">
-    <p>Part I / Introduction</p>
-    <h2 id="title-7">Normal-state concept mockups</h2>
-  </header>
-  <div class="slide-body">
-    <div class="call-mockups">
-      <figure>
-        <img src="assets/Zalo%20Call%20with%20Deepfake%20Verification-2.png" alt="Concept call screen showing that no signs of deepfake were detected" width="941" height="1672">
-        <figcaption>Call status banner</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/Zalo%20Deepfake%20Detection%20Call-3.png" alt="Concept call screen with a green face mesh and an example confidence score" width="941" height="1672">
-        <figcaption>Face-tracking overlay</figcaption>
-      </figure>
-    </div>
-    <p class="mockup-note">Scores shown are illustrative.</p>
-  </div>
-  <span class="slide-index" aria-hidden="true">07</span>
-  <template class="speaker-script"><p class="duration">Planned speaking time: 0:10</p><p>These two mockups show what the normal state could look like in a Zalo call. The confidence scores are examples.</p></template>
-</article>
-<article class="slide slide-08" id="slide-8" data-title="Research questions and hypotheses" aria-labelledby="title-8">
-    <header class="slide-header"><p>Part I / Introduction</p><h2 id="title-8">Research questions and hypotheses</h2></header>
-    <div class="slide-body">
-<p class="lead">Can a lightweight detector identify deepfakes in Zalo calls and run on ordinary phones by default?</p>
-<div class="two-column rq">
-  <section><div class="q-label"><b>RQ1</b> Detection accuracy</div>
-    <h3>How accurately can a lightweight model detect deepfakes after Zalo compression?</h3>
-    <p><strong>H1</strong> Fine-tuning on Zalo-compressed Vietnamese data improves recall over training on public data alone, at a fixed <b>1% false-positive rate</b>.</p>
-  </section>
-  <section><div class="q-label"><b>RQ2</b> Default-on feasibility</div>
-    <h3>Can the detector run in real time on ordinary phones?</h3>
-    <p><strong>H2</strong> The two-stage detector uses significantly less energy per call than the full model, with no significant drop in recall.</p>
-  </section>
-</div>
-<h3 class="table-follow">Objectives</h3>
-<div class="objectives">
-  <p>Build a Zalo-compressed Vietnamese call dataset</p><p>Compare lightweight and two-stage models</p>
-  <p>Measure detection costs on real phones</p><p>Propose a Zalo-native architecture</p>
-</div></div>
-    <span class="slide-index" aria-hidden="true">08</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:50</p><p>Our research goal is to find out whether this detection can be built into Zalo and switched on by default.</p><p><strong>RQ1:</strong> how accurately can a lightweight model detect deepfakes in Zalo-compressed calls? <strong>H1:</strong> fine-tuning on Zalo-compressed Vietnamese data gives higher recall than public data alone, <strong>at the same false-alarm rate</strong>.</p><p><strong>RQ2:</strong> can it run in real time on ordinary phones, light enough to stay on? <strong>H2:</strong> the two-stage design uses significantly less energy than the full model, <strong>without a significant drop in recall</strong>. We also measure alert delay, false alarms and the effect on call quality.</p></template>
-  </article>
-<article class="slide slide-09" id="slide-9" data-title="Research approach" aria-labelledby="title-9">
-    <header class="slide-header"><p>Part II / Research Methodology / 1</p><h2 id="title-9">Research approach</h2></header>
-    <div class="slide-body">
-<p class="lead">Quantitative, deductive experiments evaluate a new detection method.</p>
-<div class="experiment-list">
-  <section><b>RQ1</b><div><h3>Detection experiment</h3><p>Train and compare lightweight detectors on labelled real and deepfake clips.</p></div></section>
-  <section><b>RQ2</b><div><h3>Device benchmark</h3><p>Replay the same test clip in 60-second calls. On Android, feed the original clip into a live Zalo call using a virtual camera. Benchmark the iPhone model with recorded clips.</p>
-  <ol aria-label="Benchmark conditions"><li>Detector off</li><li>Full model</li><li>Two-stage detector</li></ol></div></section>
-  <section><b>Phase 2</b><div><h3>Zalo integration design</h3><p>Use the results from both experiments to propose a native integration.</p></div></section>
-</div>
-<p class="foot">Future work: evaluate how users respond to warnings.</p></div>
-    <span class="slide-index" aria-hidden="true">09</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:35</p><p>Our approach is <strong>quantitative and experimental</strong>, because both questions are about things we can measure. Strand A is a detection experiment for RQ1. Strand B is a benchmark for RQ2: we replay the same test clips through a virtual camera into live Zalo calls, <strong>sixty seconds each</strong>, with the detector off, with the full model, and with the two-stage design. Whether users obey the warning is <strong>out of scope</strong>.</p></template>
-  </article>
-<article class="slide slide-10" id="slide-10" data-title="Data collection" aria-labelledby="title-10">
-    <header class="slide-header"><p>Part II / Research Methodology / 2</p><h2 id="title-10">Data collection</h2></header>
-    <div class="slide-body"><table class="data"><colgroup><col style="width:28%"><col style="width:15%"><col style="width:57%"></colgroup><thead><tr><th scope="col">Data</th><th scope="col">Type</th><th scope="col">How</th></tr></thead><tbody><tr><th scope="row">Public deepfake datasets</th><td>Secondary</td><td>FaceForensics++, Celeb-DF, DFDC, FakeAVCeleb</td></tr><tr><th scope="row">Real and deepfake Zalo calls</th><td>Primary</td><td>Consenting volunteers make test calls on Wi-Fi and 4G. Record both ends.</td></tr><tr><th scope="row">Device logs</th><td>Primary</td><td>Alert delay, CPU, RAM, energy, temperature, call frame rate</td></tr></tbody></table>
-<h3 class="table-follow">One recording at each end</h3>
-<div class="recording">
-  <section><span>Before compression</span><h3>Sender recording</h3><p>Store the original audio and video for replay. Each live benchmark call receives one pass of Zalo compression.</p></section>
-  <span class="connector" aria-hidden="true"></span>
-  <section><span>After compression</span><h3>Receiver recording</h3><p>Record screen and audio on a second PC and video on a phone. Use these clips for training and testing.</p></section>
-</div>
-<p class="foot"><strong>Test tools:</strong> Deep-Live-Cam, DeepFaceLive and FaceFusion for face swaps, RVC for voice conversion, and Wav2Lip for lip-sync. All face and voice samples come from consenting volunteers. Planned collection: four months.</p></div>
-    <span class="slide-index" aria-hidden="true">10</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:55</p><p>We combine <strong>secondary data</strong>, public deepfake datasets, with <strong>primary data</strong>: volunteers making real Zalo calls on Wi-Fi and 4G.</p><p>To test the system we need <strong>fake calls</strong>, so we create them ourselves, with consent. A laptop runs a real-time face-swap tool through a virtual camera, changes the voice with a voice-conversion tool, and calls through Zalo.</p><p>Every call is recorded on <strong>both sides</strong>. The sender side gives the original, which we replay in the benchmark, so each benchmark call is compressed by Zalo only once. The receiver side gives the version after Zalo compression, which we use for training and testing. Faces are swapped only between consenting volunteers.</p></template>
-  </article>
-<article class="slide slide-11" id="slide-11" data-title="Sampling strategy" aria-labelledby="title-11">
-    <header class="slide-header"><p>Part II / Research Methodology / 3</p><h2 id="title-11">Sampling strategy</h2></header>
-    <div class="slide-body"><table class="sampling"><colgroup><col style="width:19%"><col style="width:21%"><col style="width:32%"><col style="width:12%"><col style="width:16%"></colgroup><thead><tr><th scope="col">Sample</th><th scope="col">Population</th><th scope="col">Technique</th><th scope="col">Type</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">Volunteers</th><td>Adult Zalo users in Vietnam</td><td><strong>Quota</strong>, for each variable separately: gender, age group, skin tone, phone type</td><td>Non-probability</td><td>≈ 60 people, ≈ 3,000 clips</td></tr><tr><th scope="row">Deepfake tools</th><td>Open-source real-time tools</td><td><strong>Judgmental</strong>: popular, maintained</td><td>Non-probability</td><td>3 face (1 held out), 1 voice, 1 lip-sync</td></tr><tr><th scope="row">Test phones</th><td>Phones sold in Vietnam</td><td><strong>Judgmental</strong>: 3 price tiers</td><td>Non-probability</td><td>5 Android + 1 iPhone</td></tr><tr><th scope="row">Dataset split</th><td>All collected clips</td><td><strong>Stratified</strong> (real/fake, tool, age group), identity-disjoint, 70/15/15</td><td>Probability</td><td>All ≈ 3,000 clips</td></tr><tr><th scope="row">Benchmark clips</th><td>Clips in the test set</td><td><strong>Systematic</strong>: every k-th clip from a random start</td><td>Probability</td><td>100 per phone (50 real + 50 fake)</td></tr></tbody></table>
-<div class="metrics">
-  <p><strong>70 / 15 / 15</strong><span>Train / validation / test</span></p>
-  <p><strong>6 phones</strong><span>Across 3 price tiers</span></p>
-  <p><strong>100 clips</strong><span>Per phone, half real and half fake</span></p>
-</div>
-<p class="foot">Quota sampling and cross-dataset tests help address bias and limited generalizability.</p></div>
-    <span class="slide-index" aria-hidden="true">11</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:45</p><p>Our population is adult Zalo users in Vietnam. Three samples are <strong>non-probability</strong>: volunteers by <strong>quota</strong>, for each of gender, age group, skin tone and phone type; deepfake tools and phones by <strong>judgment</strong>. Their weakness is possible bias and limited generalization, which we reduce with the quotas and cross-dataset tests. Two samples are <strong>probability</strong> samples: the dataset split is <strong>stratified</strong>, and benchmark clips are chosen <strong>systematically</strong>, every k-th clip from a random start.</p></template>
-  </article>
-<article class="slide slide-12" id="slide-12" data-title="Data analysis" aria-labelledby="title-12">
-    <header class="slide-header"><p>Part II / Research Methodology / 4</p><h2 id="title-12">Data analysis</h2></header>
-    <div class="slide-body">
-<p class="lead">Validate the data, review outliers and code the clips before analysis.</p>
-<div class="two-column analysis-cols">
-  <section><h3>Detection performance</h3><ul class="accent-list">
-    <li>Report recall, precision, F1, false-positive rate (FPR) and ROC-AUC. Compare speed and model size.</li>
-    <li><strong>H₀₁:</strong> Both models have equal recall at <strong>FPR = 1%</strong>. Use a paired <strong>McNemar test</strong> on matched clips.</li>
-    <li>Report performance on the held-out deepfake tool separately.</li>
-  </ul></section>
-  <section><h3>Device performance</h3><ul class="accent-list">
-    <li>Report time from deepfake onset to on-screen warning (median and 95th percentile), false alarms, FPS, CPU, RAM and heat.</li>
-    <li><strong>H₀₂:</strong> Energy per call is equal for full and two-stage models. Use a <strong>paired t-test or Wilcoxon signed-rank test</strong> on matched clips and phones.</li>
-    <li>Report the recall difference with a 95% CI. Compare tiers descriptively with two phones per tier.</li>
-  </ul></section>
-</div>
-<div class="takeaway">Significance level α = 0.05</div></div>
-    <span class="slide-index" aria-hidden="true">12</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:55</p><p>All data first go through validation, outlier editing and coding.</p><p>For <strong>detection</strong>, we compare models on recall, precision and false-alarm rate. The null hypothesis for H1 is that both recalls are equal at a one-percent false-alarm rate. We test it with the <strong>McNemar test</strong>, because both models see the same clips, and we report the held-out deepfake tool separately.</p><p>For the <strong>benchmark</strong>, we describe each phone, and test H2 with a <strong>paired t-test or Wilcoxon test</strong> on energy per call. With only two phones per price tier, tiers are compared <strong>descriptively</strong>, not with a significance test.</p></template>
-  </article>
-<article class="slide slide-13" id="slide-13" data-title="Validity and reliability" aria-labelledby="title-13">
-    <header class="slide-header"><p>Part II / Research Methodology / 5</p><h2 id="title-13">Validity and reliability</h2></header>
-    <div class="slide-body"><table class="validity"><colgroup><col style="width:25%"><col style="width:23%"><col style="width:52%"></colgroup><thead><tr><th scope="col">Lecture criterion</th><th scope="col">Quantitative equivalent</th><th scope="col">How we ensure it</th></tr></thead><tbody><tr><th scope="row"><strong>Dependability</strong></th><td>Reliability</td><td>Fix random seeds, publish the protocol and repeat each phone test three times.</td></tr><tr><th scope="row"><strong>Confirmability</strong></th><td>Objectivity</td><td>Lock the test set, blind the evaluator to model identities and define the analysis plan in advance.</td></tr><tr><th scope="row"><strong>Credibility</strong></th><td>Internal validity</td><td>Pilot the procedure, use real Zalo compression and replay the same clip under every condition.</td></tr><tr><th scope="row"><strong>Transferability</strong></th><td>External validity</td><td>Cross-dataset tests, held-out deepfake tool, 3 phone tiers, Android and iOS, Wi-Fi and 4G</td></tr></tbody></table></div>
-    <span class="slide-index" aria-hidden="true">13</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:30</p><p>The lecture&#x27;s four criteria map to quantitative terms. <strong>Dependability</strong>, or reliability: repeated tests and a published protocol. <strong>Confirmability</strong>, or objectivity: a locked test set and blind evaluation. <strong>Credibility</strong>, or internal validity: the same clip in every condition. <strong>Transferability</strong>, or external validity: different datasets, phones and an unseen deepfake tool.</p></template>
-  </article>
-<article class="slide slide-14" id="slide-14" data-title="Why this methodology?" aria-labelledby="title-14">
-    <header class="slide-header"><p>Part II / Research Methodology / 6</p><h2 id="title-14">Why this methodology?</h2></header>
-    <div class="slide-body"><table class="alternatives"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th scope="col">Alternative</th><th scope="col">Why rejected</th></tr></thead><tbody><tr><th scope="row">Public datasets only</th><td>Misses Zalo compression and underrepresents Vietnamese faces, which could overstate accuracy.</td></tr><tr><th scope="row">Real scam calls</th><td>The study requires informed consent for recorded calls.</td></tr><tr><th scope="row">User survey</th><td>Measures opinions. The research questions require accuracy, latency and energy measurements.</td></tr><tr><th scope="row">Build inside Zalo now</th><td>Requires access to Zalo’s call pipeline. An independent prototype can test feasibility first.</td></tr></tbody></table>
-<div class="ethics">
-  <h3>Research ethics</h3><p>Obtain informed consent and use staged calls. Share clips only with separate consent and controlled access. Delete remaining clips after two years.</p>
-  <p class="muted">Vietnam Personal Data Protection Law No. 91/2025/QH15</p>
-</div></div>
-    <span class="slide-index" aria-hidden="true">14</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:30</p><p>We chose experiments because surveys cannot measure accuracy or speed. Real scam calls cannot be legally recorded, so we create fakes with consent. And since Zalo has no public API, Phase 1 proves feasibility and Phase 2 proposes the integration. Clips are shared only with separate consent, under controlled access, following the <strong>2025 Personal Data Protection Law</strong>.</p></template>
-  </article>
-<article class="slide slide-15" id="slide-15" data-title="Summary, contributions and limitations" aria-labelledby="title-15">
-    <header class="slide-header"><h2 id="title-15">Summary, contributions and limitations</h2></header>
-    <div class="slide-body"><table class="summary"><colgroup><col style="width:16%"><col style="width:18%"><col style="width:23%"><col style="width:24%"><col style="width:19%"></colgroup><thead><tr><th scope="col">RQ</th><th scope="col">Approach</th><th scope="col">Data</th><th scope="col">Sampling</th><th scope="col">Analysis</th></tr></thead><tbody><tr><th scope="row">RQ1 Detection</th><td>Lab experiment</td><td>Public datasets + our Zalo clips</td><td>Quota, judgmental, stratified</td><td>ML metrics, McNemar</td></tr><tr><th scope="row">RQ2 Feasibility</th><td>Device benchmark</td><td>Device logs</td><td>Judgmental, systematic</td><td>Paired tests, descriptive by tier</td></tr></tbody></table>
-<div class="two-column summary-cols">
-  <section><h3>Expected contributions</h3><ol>
-    <li>A controlled-access Vietnamese dataset with Zalo-compressed calls.</li>
-    <li>Evidence on whether phones can run detection by default.</li>
-    <li>A proposed architecture for native Zalo integration.</li>
-  </ol></section>
-  <section><h3>Limitations</h3><ul class="accent-list">
-    <li>Screen capture differs from the native call pipeline. An iOS prototype would have notification-based warnings.</li>
-    <li>Few phones per price tier. Lab clips cover a subset of real attacks. Deepfake tools keep evolving.</li>
-  </ul></section>
-</div>
-<p class="foot"><strong>Support requested from Zalo:</strong> test devices, volunteers and Phase 2 pipeline access. A future opt-in beta could study user responses.</p></div>
-    <span class="slide-index" aria-hidden="true">15</span>
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:35</p><p>To summarize, this study produces <strong>knowledge, not a product</strong>: a Zalo-compressed Vietnamese dataset, evidence on whether on-device detection is light enough to be on by default, and an architecture for Zalo. From Zalo we would ask for test devices and pipeline access. Limitations: screen capture is not the native pipeline, there are few phones per tier, and deepfake tools keep evolving.</p></template>
-  </article>
-<article class="slide slide-16 dark" id="slide-16" data-title="Conclusion &amp; Q&amp;A" aria-label="Conclusion &amp; Q&amp;A">
-    
-    <div class="slide-body">
-<div class="closing-copy">
-  <p class="course"><span></span> Conclusion and Q&amp;A</p>
-  <h2>Detect on the phone.<br>Run by default.<br><em>Warn during the call.</em></h2>
-  <p>Thank you. Questions?</p>
-</div>
-<div class="closing-diagram" aria-hidden="true"><div class="scan"><b></b><b></b><b></b><b></b><span>✓</span></div></div></div>
-    
-    <template class="speaker-script"><p class="duration">Planned speaking time: 0:10</p><p><strong>Detect on the phone, on by default, and warn on the screen.</strong> Thank you, and we welcome your questions.</p><h3>Q&amp;A preparation</h3><h4>A. Likely questions: novelty, motivation, method (practise these first)</h4><table class=""><colgroup></colgroup><thead><tr><th scope="col">Question</th><th scope="col">Suggested answer</th></tr></thead><tbody><tr><th scope="row"><strong>What is new in your study?</strong></th><td>Three things. (1) <strong>Context:</strong> existing tools run on servers or desktops for business meetings, or must be switched on manually; ours runs <strong>on the phone, on by default, inside a consumer app like Zalo</strong>. (2) <strong>Data:</strong> we test on <strong>Vietnamese faces and voices passed through real Zalo compression</strong>; no such dataset exists. (3) <strong>Evidence:</strong> we measure whether detection is <strong>light enough to stay on all the time</strong>, which no one has reported for phones. In the lecture&#x27;s terms, we <em>extend previous findings</em> to a new, practical context.</td></tr><tr><th scope="row"><strong>The idea sounds simple. Why has nobody done it?</strong></th><td>The idea is simple; doing it well is hard. (1) <strong>False alarms at scale:</strong> with 70 million users, even 1% false alarms means hundreds of thousands of wrong warnings a day, so companies sell to enterprises, where a security team checks each alert. (2) <strong>Responsibility:</strong> a missed fake or a false accusation hurts trust, so platforms are cautious. (3) <strong>Access:</strong> only the platform owner can build it in. (4) <strong>Phone limits:</strong> battery, heat, and compression that hides deepfake traces. (5) <strong>A new problem:</strong> cheap real-time deepfakes only appeared in the last few years. These difficulties are exactly what our research questions test.</td></tr><tr><th scope="row">Isn&#x27;t this already done (Pindrop, Teams, Zoom, Trend Micro, Honor)?</th><td>Real-time detection exists, but for business meetings on servers or desktops, or as an app the user must start manually (ScamCheck stops after 3 minutes). Honor has a built-in detector on its phones, but the user must start it on each call, it only exists on Honor phones, and no evaluation is published. None runs on every phone, on by default, in a consumer app. That is our gap.</td></tr><tr><th scope="row">Won&#x27;t Android or iOS build this into the phone themselves? Then why Zalo?</th><td>Possibly, and Honor already has a first version. But the two layers complement each other, like spam filters at both the carrier and the app. (1) <strong>Coverage:</strong> a phone feature only reaches certain brands and newer models, while older Vietnamese users often have older, cheaper phones; a Zalo feature reaches every phone that runs Zalo. (2) <strong>Context:</strong> Zalo knows the call context, such as an account that just logged in on a new device or a money request in the chat; the phone only sees pixels. (3) <strong>Our findings apply to both:</strong> accuracy on compressed calls and the cost of staying on are questions any phone maker must answer too.</td></tr><tr><th scope="row">Is this research or just building a product?</th><td>The prototype is only a tool for measuring. What we produce is <strong>knowledge</strong>: how accurate a phone-sized model is on Zalo calls, and whether it is light enough to be on by default. Both are tested by experiments. The Zalo architecture is a proposal based on that evidence.</td></tr><tr><th scope="row">Isn&#x27;t the topic too easy for a research project?</th><td>The depth is not in the idea but in the evidence: measuring the trade-off between accuracy, speed, energy and call quality under real conditions. The result is not known in advance; it could even be negative.</td></tr><tr><th scope="row">What if your results show it is not feasible?</th><td>That is still a useful finding. It would tell Zalo, for example, that the feature only works on mid- and high-end phones, or only inside Zalo&#x27;s own pipeline. Our hypotheses can be rejected, and that is what makes them scientific.</td></tr><tr><th scope="row">Isn&#x27;t H1 obvious? Training on Zalo data must help on Zalo data.</th><td>That is why we compare at the <strong>same false-alarm rate</strong> (otherwise recall can be raised just by lowering the threshold), and we report results on a <strong>deepfake tool the model has never seen</strong>. The size of the gain is also unknown: it may be too small to justify collecting new data.</td></tr><tr><th scope="row">Why collect your own deepfakes? Why not just take an existing detector and use it?</th><td>That is exactly our <strong>baseline</strong> in H1: a model trained only on public data, used as-is. But we cannot stop there, for two reasons. (1) <strong>Existing detectors transfer poorly.</strong> They learn tiny traces (face edges, noise, high-frequency detail) that Zalo&#x27;s compression removes; they mostly know older fake methods, not today&#x27;s real-time tools such as Deep-Live-Cam; public datasets have few Vietnamese faces; and accurate models are usually too heavy for a phone. Cross-dataset tests in the literature often drop from AUC above 0.9 to about 0.6–0.7, and the DFDC winner reached only about 65% accuracy on the hidden test set. (2) <strong>Even without training, we need these clips to measure.</strong> RQ1 asks how accurate detection is <em>on Zalo calls</em>; no Zalo-compressed deepfake dataset exists, so we must create one to test on. If the off-the-shelf model is already good enough, that is a useful finding too: no new data needed.</td></tr><tr><th scope="row">What are your null hypotheses?</th><td>H0₁: recall of the fine-tuned model = recall of the public-data model, at FPR = 1%. H0₂: energy per call of the two-stage detector = energy of the full model.</td></tr><tr><th scope="row">Why 60 volunteers and 100 clips per phone?</th><td>Chosen for feasibility in four months. 60 people give about 3,000 clips, enough to fine-tune a pretrained model; the test set (~450 clips) gives a recall estimate within about ±4–5%. 100 clips per phone give stable averages for delay and energy. We run a pilot first and report confidence intervals.</td></tr><tr><th scope="row">Why only a descriptive comparison of phone tiers?</th><td>Each phone is one independent unit, and we have only two per tier. Treating 100 calls as 100 independent samples would be pseudo-replication. So tier differences are exploratory.</td></tr><tr><th scope="row">Why must it be on by default?</th><td>Like antivirus: protection that depends on the user misses the most vulnerable people, such as older users. Most people never change default settings (Johnson &amp; Goldstein, 2003).</td></tr><tr><th scope="row">Why not a cloud service or a separate app?</th><td>A cloud service sends private calls off the phone, which is not acceptable as a default. A separate app must be switched on every time, so it misses the users who need it most.</td></tr><tr><th scope="row">Why Zalo?</th><td>It is the most-used messaging app in Vietnam, the main channel for these scams, and it already runs AI in its calls. The method can later be applied to other apps.</td></tr><tr><th scope="row">Is the project feasible with your time and resources?</th><td>Yes for Phase 1: public datasets, free open-source tools, about 60 volunteers and 6 phones over 4 months. Phase 1 does not need Zalo; Zalo&#x27;s support only matters for Phase 2.</td></tr><tr><th scope="row">Why quantitative, not a survey or interviews?</th><td>Our questions are &quot;how accurate&quot; and &quot;how fast / how much energy&quot;. Those must be measured. A survey would only tell us what people think.</td></tr><tr><th scope="row">Why these sampling techniques? Why not random sampling?</th><td>There is no full list of Zalo users, so true random sampling of people is impossible. Quotas make sure different genders, ages and skin tones are included. Phones are chosen by judgment to cover price tiers. Where we do have a full list (our own clips), we use probability sampling: stratified split and systematic selection.</td></tr><tr><th scope="row">Is it ethical to create deepfakes of people? What happens to the data?</th><td>Only consenting volunteers&#x27; faces and voices are used. Clips are shared only if the volunteer gives separate consent, under controlled access; the rest is deleted after 2 years. No real calls are intercepted. We follow the Personal Data Protection Law 91/2025/QH15.</td></tr><tr><th scope="row">How do you make sure your results are reliable?</th><td>The lecture&#x27;s four criteria, mapped to quantitative terms: repeated tests (reliability), a locked test set and blind evaluation (objectivity), the same clip in every condition (internal validity), and different datasets, phones and an unseen deepfake tool (external validity).</td></tr><tr><th scope="row">Will you test whether users obey the warning?</th><td>Out of scope. That would be future work with Zalo, for example through an opt-in beta.</td></tr><tr><th scope="row">Does it protect against eavesdropping?</th><td>No. It detects impersonation: a fake face or voice. &quot;Privacy-preserving&quot; means our detector itself sends nothing off the phone.</td></tr></tbody></table><h4>B. Backup: technical questions (unlikely, but be ready)</h4><table class=""><colgroup></colgroup><thead><tr><th scope="col">Question</th><th scope="col">Suggested answer</th></tr></thead><tbody><tr><th scope="row">Which model will you use?</th><td>Not fixed: a tiny model always on (e.g. MobileNetV3-Small) and a stronger model only when suspicious (e.g. MobileViT-XS plus an audio model). The final choice comes from the accuracy, speed and energy trade-off.</td></tr><tr><th scope="row">How big can the model be?</th><td>Design target: &lt; 20M parameters, file &lt; 30 MB, &lt; 100 ms per frame. Memory, energy and heat matter too, so we measure all of them.</td></tr><tr><th scope="row">Why not check every frame?</th><td>Checking 30 frames per second is wasteful; we check 3–5 frames per second and build up a risk score over a few seconds.</td></tr><tr><th scope="row">Why no fixed thresholds like &quot;alert within 3 seconds&quot;?</th><td>Any number would be arbitrary now. Hypotheses are comparative; delay, false alarms and call quality are measured and reported.</td></tr><tr><th scope="row">How do you create the deepfake calls? Which models?</th><td>Three free, real-time, open-source face-swap tools that scammers can also easily get: <strong>Deep-Live-Cam</strong> (InsightFace &quot;inswapper&quot; model, needs only one photo), <strong>FaceFusion</strong> (several swap models) and <strong>DeepFaceLive</strong> (a face model trained in advance for one person). Voice: <strong>RVC</strong>, trained on a few minutes of the volunteer&#x27;s voice. Two face tools are used for training; the third is held out. Everything goes through a virtual camera into a real Zalo call.</td></tr><tr><th scope="row">Doesn&#x27;t replaying a clip compress it twice?</th><td>No: we replay the <strong>sender-side original</strong>, recorded before Zalo, so each benchmark call is compressed only once.</td></tr><tr><th scope="row">How can an app see another app&#x27;s call?</th><td>On Android, with the user&#x27;s permission (screen capture), video only: Android blocks other apps from capturing call audio. That is a worst case; a version built into Zalo would read frames and audio directly.</td></tr><tr><th scope="row">What about iOS?</th><td>We test the model on an iPhone with recorded clips. A live iOS prototype is limited by Apple&#x27;s screen-sharing rules, another reason for building it into Zalo.</td></tr><tr><th scope="row">What if the alert is wrong?</th><td>The risk score is smoothed over time, yellow comes before red, and the user can continue the call. We measure false alarms directly.</td></tr></tbody></table><h3>Presenter tips</h3><ul><li>Slide 5 answers &quot;why this direction&quot;; the antivirus analogy is the key sentence, so say it slowly.</li><li>Slide 6: the model names are on the slide; just say &quot;a tiny model&quot; and &quot;a stronger model&quot;.</li><li>Suggested split for 4 speakers: Speaker 1 (slides 1–5), Speaker 2 (6–9), Speaker 3 (10–12), Speaker 4 (13–16 + Q&amp;A).</li><li>Verify the Zalo user figure and the references before presenting, especially the 2026 sources on Slide 4.</li><li>Never claim &quot;no solution exists&quot;: the gap is <strong>on-device + default-on + consumer mobile + Zalo</strong>.</li><li>Never say &quot;we will build it inside Zalo&quot;; say &quot;we <strong>propose</strong> an architecture for Zalo&quot;.</li></ul></template>
-  </article>
-<article class="slide slide-17" id="slide-17" data-title="References" aria-labelledby="title-17">
-    <header class="slide-header"><p>Appendix</p><h2 id="title-17">References</h2></header>
-    <div class="slide-body"><div class="references-grid"><section class=""><h3>Academic papers</h3><ul class=""><li>Rössler, A. et al. (2019). FaceForensics++: Learning to detect manipulated facial images. <em>ICCV</em>.</li><li>Li, Y. et al. (2020). Celeb-DF: A large-scale challenging dataset for DeepFake forensics. <em>CVPR</em>.</li><li>Dolhansky, B. et al. (2020). The DeepFake Detection Challenge (DFDC) dataset. <em>arXiv:2006.07397</em>.</li><li>Haliassos, A. et al. (2021). Lips don&#x27;t lie: A generalisable and robust approach to face forgery detection (LipForensics). <em>CVPR</em>.</li><li>Khalid, H. et al. (2021). FakeAVCeleb: A novel audio-video multimodal deepfake dataset. <em>NeurIPS Datasets &amp; Benchmarks</em>.</li><li>DeepSFU: Scalable deepfake detection for video conferencing (2026). University of Colorado Boulder. <a href="https://experts.colorado.edu/display/pubid_521639" target="_blank" rel="noopener noreferrer">Source</a></li><li>Johnson, E. J. &amp; Goldstein, D. (2003). Do defaults save lives? <em>Science</em>, 302(5649), 1338–1339. <a href="https://doi.org/10.1126/science.1091721" target="_blank" rel="noopener noreferrer">DOI</a></li><li>Howard, A. et al. (2019). Searching for MobileNetV3. <em>ICCV</em>.</li><li>Tan, M. &amp; Le, Q. (2019). EfficientNet: Rethinking model scaling for CNNs. <em>ICML</em>.</li><li>Mehta, S. &amp; Rastegari, M. (2022). MobileViT: Light-weight, general-purpose, and mobile-friendly vision transformer. <em>ICLR</em>.</li><li>Jung, J. et al. (2022). AASIST: Audio anti-spoofing using integrated spectro-temporal graph attention networks. <em>ICASSP</em>.</li><li>Prajwal, K. R. et al. (2020). A lip sync expert is all you need for speech to lip generation in the wild (Wav2Lip). <em>ACM Multimedia</em>.</li></ul></section><section class=""><h3>Industry, web and legal sources</h3><ul class=""><li>Fraunhofer (Aug 2026). A real-time warning system for fake videoconferences. <a href="https://www.fraunhofer.de/en/press/research-news/2026/august-2026/a-real-time-warning-system-for-fake-videoconferences.html" target="_blank" rel="noopener noreferrer">Source</a></li><li>CU Boulder Today (Oct 2026). AI deepfakes are getting more realistic; CU scientists developed a better way to spot them. <a href="https://www.colorado.edu/today/2026/10/12/ai-deepfakes-are-getting-more-realistic-cu-scientists-developed-better-way-spot-them" target="_blank" rel="noopener noreferrer">Source</a></li><li>Pindrop. Pindrop Pulse for Meetings. <a href="https://www.pindrop.com/product/pindrop-pulse/meetings/" target="_blank" rel="noopener noreferrer">Source</a></li><li>Zoom Developers. Build real-time audio and video deepfake detection with Zoom RTMS. <a href="https://developers.zoom.us/blog/rtms-audio-video-deepfake-detection" target="_blank" rel="noopener noreferrer">Source</a></li><li>Resemble AI. Microsoft Teams certified deepfake detection partner. <a href="https://www.resemble.ai/resources/microsoft-teams-certified-deepfake-detection-partner" target="_blank" rel="noopener noreferrer">Source</a></li><li>Trend Micro Help Center. ScamCheck deepfake scan for video calls. <a href="https://helpcenter.trendmicro.com/en-us/article/tmka-01159" target="_blank" rel="noopener noreferrer">Source</a></li><li>Honor. Deepfake Detection (Honor 400 series user tips). <a href="https://www.honor.com/sg/phones/honor-400-series/tips/033/" target="_blank" rel="noopener noreferrer">Source</a></li><li>TechRadar. Worried about deepfakes? Honor has an AI-powered solution. <a href="https://techradar.com/phones/honor-phones/worried-about-deepfakes-you-should-be-but-honor-has-an-ai-powered-solution" target="_blank" rel="noopener noreferrer">Source</a></li><li>Android Developers. Media projection. <a href="https://developer.android.com/media/grow/media-projection" target="_blank" rel="noopener noreferrer">Source</a></li><li>Apple Developer. ReplayKit (screen broadcast). <a href="https://developer.apple.com/documentation/replaykit" target="_blank" rel="noopener noreferrer">Source</a></li><li>Open-source tools (GitHub): Deep-Live-Cam · DeepFaceLive · FaceFusion · RVC (Retrieval-based Voice Conversion)</li><li>Law No. 91/2025/QH15 on Personal Data Protection (Vietnam), in force from 01/01/2026. <a href="https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Luat-Bao-ve-du-lieu-ca-nhan-2025-so-91-2025-QH15-625628.aspx" target="_blank" rel="noopener noreferrer">Source</a></li></ul></section></div></div>
-    <span class="slide-index" aria-hidden="true">17</span>
-    <template class="speaker-script"><h3>Q&amp;A preparation</h3><h4>A. Likely questions: novelty, motivation, method (practise these first)</h4><table class=""><colgroup></colgroup><thead><tr><th scope="col">Question</th><th scope="col">Suggested answer</th></tr></thead><tbody><tr><th scope="row"><strong>What is new in your study?</strong></th><td>Three things. (1) <strong>Context:</strong> existing tools run on servers or desktops for business meetings, or must be switched on manually; ours runs <strong>on the phone, on by default, inside a consumer app like Zalo</strong>. (2) <strong>Data:</strong> we test on <strong>Vietnamese faces and voices passed through real Zalo compression</strong>; no such dataset exists. (3) <strong>Evidence:</strong> we measure whether detection is <strong>light enough to stay on all the time</strong>, which no one has reported for phones. In the lecture&#x27;s terms, we <em>extend previous findings</em> to a new, practical context.</td></tr><tr><th scope="row"><strong>The idea sounds simple. Why has nobody done it?</strong></th><td>The idea is simple; doing it well is hard. (1) <strong>False alarms at scale:</strong> with 70 million users, even 1% false alarms means hundreds of thousands of wrong warnings a day, so companies sell to enterprises, where a security team checks each alert. (2) <strong>Responsibility:</strong> a missed fake or a false accusation hurts trust, so platforms are cautious. (3) <strong>Access:</strong> only the platform owner can build it in. (4) <strong>Phone limits:</strong> battery, heat, and compression that hides deepfake traces. (5) <strong>A new problem:</strong> cheap real-time deepfakes only appeared in the last few years. These difficulties are exactly what our research questions test.</td></tr><tr><th scope="row">Isn&#x27;t this already done (Pindrop, Teams, Zoom, Trend Micro, Honor)?</th><td>Real-time detection exists, but for business meetings on servers or desktops, or as an app the user must start manually (ScamCheck stops after 3 minutes). Honor has a built-in detector on its phones, but the user must start it on each call, it only exists on Honor phones, and no evaluation is published. None runs on every phone, on by default, in a consumer app. That is our gap.</td></tr><tr><th scope="row">Won&#x27;t Android or iOS build this into the phone themselves? Then why Zalo?</th><td>Possibly, and Honor already has a first version. But the two layers complement each other, like spam filters at both the carrier and the app. (1) <strong>Coverage:</strong> a phone feature only reaches certain brands and newer models, while older Vietnamese users often have older, cheaper phones; a Zalo feature reaches every phone that runs Zalo. (2) <strong>Context:</strong> Zalo knows the call context, such as an account that just logged in on a new device or a money request in the chat; the phone only sees pixels. (3) <strong>Our findings apply to both:</strong> accuracy on compressed calls and the cost of staying on are questions any phone maker must answer too.</td></tr><tr><th scope="row">Is this research or just building a product?</th><td>The prototype is only a tool for measuring. What we produce is <strong>knowledge</strong>: how accurate a phone-sized model is on Zalo calls, and whether it is light enough to be on by default. Both are tested by experiments. The Zalo architecture is a proposal based on that evidence.</td></tr><tr><th scope="row">Isn&#x27;t the topic too easy for a research project?</th><td>The depth is not in the idea but in the evidence: measuring the trade-off between accuracy, speed, energy and call quality under real conditions. The result is not known in advance; it could even be negative.</td></tr><tr><th scope="row">What if your results show it is not feasible?</th><td>That is still a useful finding. It would tell Zalo, for example, that the feature only works on mid- and high-end phones, or only inside Zalo&#x27;s own pipeline. Our hypotheses can be rejected, and that is what makes them scientific.</td></tr><tr><th scope="row">Isn&#x27;t H1 obvious? Training on Zalo data must help on Zalo data.</th><td>That is why we compare at the <strong>same false-alarm rate</strong> (otherwise recall can be raised just by lowering the threshold), and we report results on a <strong>deepfake tool the model has never seen</strong>. The size of the gain is also unknown: it may be too small to justify collecting new data.</td></tr><tr><th scope="row">Why collect your own deepfakes? Why not just take an existing detector and use it?</th><td>That is exactly our <strong>baseline</strong> in H1: a model trained only on public data, used as-is. But we cannot stop there, for two reasons. (1) <strong>Existing detectors transfer poorly.</strong> They learn tiny traces (face edges, noise, high-frequency detail) that Zalo&#x27;s compression removes; they mostly know older fake methods, not today&#x27;s real-time tools such as Deep-Live-Cam; public datasets have few Vietnamese faces; and accurate models are usually too heavy for a phone. Cross-dataset tests in the literature often drop from AUC above 0.9 to about 0.6–0.7, and the DFDC winner reached only about 65% accuracy on the hidden test set. (2) <strong>Even without training, we need these clips to measure.</strong> RQ1 asks how accurate detection is <em>on Zalo calls</em>; no Zalo-compressed deepfake dataset exists, so we must create one to test on. If the off-the-shelf model is already good enough, that is a useful finding too: no new data needed.</td></tr><tr><th scope="row">What are your null hypotheses?</th><td>H0₁: recall of the fine-tuned model = recall of the public-data model, at FPR = 1%. H0₂: energy per call of the two-stage detector = energy of the full model.</td></tr><tr><th scope="row">Why 60 volunteers and 100 clips per phone?</th><td>Chosen for feasibility in four months. 60 people give about 3,000 clips, enough to fine-tune a pretrained model; the test set (~450 clips) gives a recall estimate within about ±4–5%. 100 clips per phone give stable averages for delay and energy. We run a pilot first and report confidence intervals.</td></tr><tr><th scope="row">Why only a descriptive comparison of phone tiers?</th><td>Each phone is one independent unit, and we have only two per tier. Treating 100 calls as 100 independent samples would be pseudo-replication. So tier differences are exploratory.</td></tr><tr><th scope="row">Why must it be on by default?</th><td>Like antivirus: protection that depends on the user misses the most vulnerable people, such as older users. Most people never change default settings (Johnson &amp; Goldstein, 2003).</td></tr><tr><th scope="row">Why not a cloud service or a separate app?</th><td>A cloud service sends private calls off the phone, which is not acceptable as a default. A separate app must be switched on every time, so it misses the users who need it most.</td></tr><tr><th scope="row">Why Zalo?</th><td>It is the most-used messaging app in Vietnam, the main channel for these scams, and it already runs AI in its calls. The method can later be applied to other apps.</td></tr><tr><th scope="row">Is the project feasible with your time and resources?</th><td>Yes for Phase 1: public datasets, free open-source tools, about 60 volunteers and 6 phones over 4 months. Phase 1 does not need Zalo; Zalo&#x27;s support only matters for Phase 2.</td></tr><tr><th scope="row">Why quantitative, not a survey or interviews?</th><td>Our questions are &quot;how accurate&quot; and &quot;how fast / how much energy&quot;. Those must be measured. A survey would only tell us what people think.</td></tr><tr><th scope="row">Why these sampling techniques? Why not random sampling?</th><td>There is no full list of Zalo users, so true random sampling of people is impossible. Quotas make sure different genders, ages and skin tones are included. Phones are chosen by judgment to cover price tiers. Where we do have a full list (our own clips), we use probability sampling: stratified split and systematic selection.</td></tr><tr><th scope="row">Is it ethical to create deepfakes of people? What happens to the data?</th><td>Only consenting volunteers&#x27; faces and voices are used. Clips are shared only if the volunteer gives separate consent, under controlled access; the rest is deleted after 2 years. No real calls are intercepted. We follow the Personal Data Protection Law 91/2025/QH15.</td></tr><tr><th scope="row">How do you make sure your results are reliable?</th><td>The lecture&#x27;s four criteria, mapped to quantitative terms: repeated tests (reliability), a locked test set and blind evaluation (objectivity), the same clip in every condition (internal validity), and different datasets, phones and an unseen deepfake tool (external validity).</td></tr><tr><th scope="row">Will you test whether users obey the warning?</th><td>Out of scope. That would be future work with Zalo, for example through an opt-in beta.</td></tr><tr><th scope="row">Does it protect against eavesdropping?</th><td>No. It detects impersonation: a fake face or voice. &quot;Privacy-preserving&quot; means our detector itself sends nothing off the phone.</td></tr></tbody></table><h4>B. Backup: technical questions (unlikely, but be ready)</h4><table class=""><colgroup></colgroup><thead><tr><th scope="col">Question</th><th scope="col">Suggested answer</th></tr></thead><tbody><tr><th scope="row">Which model will you use?</th><td>Not fixed: a tiny model always on (e.g. MobileNetV3-Small) and a stronger model only when suspicious (e.g. MobileViT-XS plus an audio model). The final choice comes from the accuracy, speed and energy trade-off.</td></tr><tr><th scope="row">How big can the model be?</th><td>Design target: &lt; 20M parameters, file &lt; 30 MB, &lt; 100 ms per frame. Memory, energy and heat matter too, so we measure all of them.</td></tr><tr><th scope="row">Why not check every frame?</th><td>Checking 30 frames per second is wasteful; we check 3–5 frames per second and build up a risk score over a few seconds.</td></tr><tr><th scope="row">Why no fixed thresholds like &quot;alert within 3 seconds&quot;?</th><td>Any number would be arbitrary now. Hypotheses are comparative; delay, false alarms and call quality are measured and reported.</td></tr><tr><th scope="row">How do you create the deepfake calls? Which models?</th><td>Three free, real-time, open-source face-swap tools that scammers can also easily get: <strong>Deep-Live-Cam</strong> (InsightFace &quot;inswapper&quot; model, needs only one photo), <strong>FaceFusion</strong> (several swap models) and <strong>DeepFaceLive</strong> (a face model trained in advance for one person). Voice: <strong>RVC</strong>, trained on a few minutes of the volunteer&#x27;s voice. Two face tools are used for training; the third is held out. Everything goes through a virtual camera into a real Zalo call.</td></tr><tr><th scope="row">Doesn&#x27;t replaying a clip compress it twice?</th><td>No: we replay the <strong>sender-side original</strong>, recorded before Zalo, so each benchmark call is compressed only once.</td></tr><tr><th scope="row">How can an app see another app&#x27;s call?</th><td>On Android, with the user&#x27;s permission (screen capture), video only: Android blocks other apps from capturing call audio. That is a worst case; a version built into Zalo would read frames and audio directly.</td></tr><tr><th scope="row">What about iOS?</th><td>We test the model on an iPhone with recorded clips. A live iOS prototype is limited by Apple&#x27;s screen-sharing rules, another reason for building it into Zalo.</td></tr><tr><th scope="row">What if the alert is wrong?</th><td>The risk score is smoothed over time, yellow comes before red, and the user can continue the call. We measure false alarms directly.</td></tr></tbody></table><h3>Presenter tips</h3><ul><li>Slide 5 answers &quot;why this direction&quot;; the antivirus analogy is the key sentence, so say it slowly.</li><li>Slide 6: the model names are on the slide; just say &quot;a tiny model&quot; and &quot;a stronger model&quot;.</li><li>Suggested split for 4 speakers: Speaker 1 (slides 1–5), Speaker 2 (6–9), Speaker 3 (10–12), Speaker 4 (13–16 + Q&amp;A).</li><li>Verify the Zalo user figure and the references before presenting, especially the 2026 sources on Slide 4.</li><li>Never claim &quot;no solution exists&quot;: the gap is <strong>on-device + default-on + consumer mobile + Zalo</strong>.</li><li>Never say &quot;we will build it inside Zalo&quot;; say &quot;we <strong>propose</strong> an architecture for Zalo&quot;.</li></ul></template>
-  </article>
+      <article class="slide opening dark" id="slide-1" data-title="Context and motivation" aria-labelledby="title-1">
+        <div class="slide-body">
+          <div class="opening-copy">
+            <p class="course"><img src="assets/zalo-icon.png" alt="Zalo" width="48" height="48"> Research Methods</p>
+            <h1 id="title-1">Deepfake detection<br> for <em>Zalo video calls</em></h1>
+            <p class="subtitle">Can a phone detect deepfakes using face and voice while a call is in progress?</p>
+            <dl class="statistics">
+              <div><dt>24,000+</dt><dd>online fraud cases in Vietnam, 2020–2025</dd></div>
+              <div><dt>~VND 40T</dt><dd>in reported losses from those cases</dd></div>
+              <div><dt>80M+</dt><dd>monthly Zalo users, Q3 2026</dd></div>
+            </dl>
+            <p class="slide-sources">Sources <a href="https://baochinhphu.vn/toi-pham-mang-gay-thiet-hai-gan-40000-ty-dong-giai-doan-2020-2025-102251229175200352.htm">Vietnam Government Portal, 2025</a> · <a href="https://ir.vng.com.vn/vi/financials/earnings-release/q3-2026">VNG, Q3 2026</a></p>
+          </div>
+          <figure class="call-figure">
+            <img src="assets/video%20call%20zalo.png" alt="Illustrative Zalo video call showing a woman and a caller thumbnail" width="941" height="1672">
+            <figcaption>Illustrative Zalo call</figcaption>
+          </figure>
+        </div>
+        <template class="speaker-script">
+          <p>Good morning, teacher and everyone.</p>
+          <p>Today, we will present our research on detecting deepfakes in Zalo video calls, directly on the user's phone, while the call is happening.</p>
+          <p>Let me start with a familiar situation.</p>
+          <p>Imagine that your mother calls you on Zalo. She looks worried and asks you to transfer money urgently. You recognize her face, and you hear her voice. So you believe her.</p>
+          <p>But what if the person on the screen is not your mother? What if both her face and voice have been generated or manipulated by AI?</p>
+          <p>This is becoming a real concern in Vietnam. Police have reported more than 24,000 online fraud cases from 2020 to 2025, with losses of nearly 40 trillion dong. They have also warned about scammers using fake faces and voices to impersonate relatives.</p>
+          <p>At the same time, Zalo has more than 80 million monthly users, making it an important platform to study.</p>
+          <p>The key problem is that users need a way to check whether a call is genuine while they are talking, without having to send their private conversation to an external service.</p>
+          <p>So our main question is:</p>
+          <p><strong>How can we detect deepfakes during a live call, directly on the user's phone?</strong></p>
+          <h3>Sources</h3>
+          <ul>
+            <li><a href="https://baochinhphu.vn/toi-pham-mang-gay-thiet-hai-gan-40000-ty-dong-giai-doan-2020-2025-102251229175200352.htm">Vietnam Government Portal (2025), police figures on reported online fraud</a></li>
+            <li><a href="https://ir.vng.com.vn/vi/financials/earnings-release/q3-2026">VNG Q3 2026 earnings release, Zalo monthly active users</a></li>
+            <li><a href="https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614">Ministry of Public Security (2026), warning about AI impersonation scams</a></li>
+          </ul>
+        </template>
+      </article>
+
+      <article class="slide" id="slide-2" data-title="How does a deepfake detector work?" aria-labelledby="title-2">
+        <header class="slide-header"><h2 id="title-2">How does a deepfake detector work?</h2></header>
+        <div class="slide-body">
+          <ol class="steps detector-steps">
+            <li><h3>Real and fake examples</h3><p>Train on genuine and manipulated faces and voices.</p></li>
+            <li><h3>Patterns the model learns</h3><p>Look for cues in facial details, motion or speech.</p></li>
+            <li><h3>Likelihood score</h3><p>Estimate how likely a new sample is to be fake.</p></li>
+          </ol>
+          <div class="compression">
+            <div>
+              <h3>Call compression can weaken those cues</h3>
+              <p>Fine details that help a detector identify a fake can blur or appear blocky.</p>
+            </div>
+            <div class="compression-example" aria-label="Illustration of how compression can reduce facial detail">
+              <figure>
+                <img src="assets/Zalo%20Call%20with%20Deepfake%20Verification-2.png" alt="" width="941" height="1672">
+                <figcaption>Clear frame</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/Zalo%20Call%20with%20Deepfake%20Verification-2.png" alt="" width="941" height="1672">
+                <figcaption>Simulated quality loss</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <span class="slide-index" aria-hidden="true">02</span>
+        <template class="speaker-script">
+          <p>Before looking at existing solutions, let's briefly understand how a deepfake detector works.</p>
+          <p>The basic idea is quite simple.</p>
+          <p>First, the detector learns from many examples of real and fake faces or voices.</p>
+          <p>During training, it learns patterns that help distinguish the two. For example, it may learn visual patterns in facial details or changes between video frames. For audio, it may learn patterns in the voice that are different from natural speech.</p>
+          <p>When it receives a new video or audio sample, it uses what it has learned to produce a score. This score indicates how likely the sample is to be fake.</p>
+          <p>However, there is a problem with video calls.</p>
+          <p>To reduce network traffic, Zalo compresses audio and video. This can weaken or remove some of the patterns that the detector has learned to recognize.</p>
+          <p>As a result, a detector that works well on a clear video may perform worse during a real call.</p>
+          <p>And this is the problem our research focuses on.</p>
+          <h3>Sources</h3>
+          <ul>
+            <li><a href="https://openaccess.thecvf.com/content_ICCV_2019/html/Rossler_FaceForensics_Learning_to_Detect_Manipulated_Facial_Images_ICCV_2019_paper.html">Rössler et al. (2019), FaceForensics++ compression experiments</a></li>
+          </ul>
+        </template>
+      </article>
+
+      <article class="slide" id="slide-3" data-title="Existing solutions" aria-labelledby="title-3">
+        <header class="slide-header"><h2 id="title-3">Existing solutions</h2></header>
+        <div class="slide-body">
+          <table aria-labelledby="title-3">
+            <thead><tr><th scope="col">Solution family</th><th scope="col">What it checks</th><th scope="col">Where or how it runs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Enterprise tools</th><td>Face, voice or both</td><td>Often cloud-based</td></tr>
+              <tr><th scope="row">Consumer phone tools</th><td>Mainly face</td><td>Users may need to start the check</td></tr>
+              <tr><th scope="row">Active detection</th><td>Facial response to a challenge</td><td>May require app cooperation</td></tr>
+              <tr><th scope="row">Research models</th><td>Face and voice</td><td>Mostly offline evaluation</td></tr>
+            </tbody>
+          </table>
+          <p class="takeaway">Existing models already combine face and voice. Performance under changing call quality remains an open question.</p>
+          <p class="slide-sources">Examples <a href="https://learn.microsoft.com/en-us/microsoft-365-app-certification/teams/reality-defender-realmeeting">RealMeeting</a> · <a href="https://iknow-dl.service.hihonor.com/ctkbfm/applet/simulator/en-us15880008/index.html">HONOR</a> · <a href="https://arxiv.org/abs/2210.06186">GOTCHA</a> · <a href="https://arxiv.org/abs/2602.00209">Multimodal fusion</a></p>
+        </div>
+        <span class="slide-index" aria-hidden="true">03</span>
+        <template class="speaker-script">
+          <p>Now, what solutions already exist?</p>
+          <p>We reviewed four main groups.</p>
+          <p>The first group is enterprise tools for online meetings, such as Reality Defender, Resemble, and Pindrop. These tools can analyze audio, video, or both, but they are mainly designed for business environments and often rely on cloud services.</p>
+          <p>The second group is consumer phone tools. For example, some phone manufacturers and security applications provide deepfake detection features. However, users may need to open the feature and start the check themselves.</p>
+          <p>The third group uses active detection. Instead of only analyzing the video, the system asks the user or the device to perform an action and checks how the face responds. The limitation is that this approach may require support from the calling application.</p>
+          <p>Finally, there are research models that combine face and voice information. Some of them also consider which stream is more reliable.</p>
+          <p>So, we want to be clear: combining face and voice is not a new idea. Real-time detection is not new either.</p>
+          <p>But many existing studies still evaluate their models on prepared datasets or under fixed conditions.</p>
+          <p>A real video call is different. Its quality can change throughout the conversation.</p>
+          <p>That leads us to our research gap.</p>
+          <h3>Sources</h3>
+          <ul>
+            <li><a href="https://learn.microsoft.com/en-us/microsoft-365-app-certification/teams/reality-defender-realmeeting">Microsoft 365 App Certification, Reality Defender RealMeeting</a></li>
+            <li><a href="https://iknow-dl.service.hihonor.com/ctkbfm/applet/simulator/en-us15880008/index.html">HONOR, AI deepfake detection help</a></li>
+            <li><a href="https://arxiv.org/abs/2210.06186">Mittal et al., GOTCHA challenge-response detector</a></li>
+            <li><a href="https://arxiv.org/abs/2602.00209">Divide and Conquer, multimodal fusion evaluation</a></li>
+          </ul>
+        </template>
+      </article>
+
+      <article class="slide dark" id="slide-4" data-title="Research gap and proposed idea" aria-labelledby="title-4">
+        <header class="slide-header"><h2 id="title-4">Quality-aware detection</h2></header>
+        <div class="slide-body two-column gap-and-design">
+          <div class="design-details">
+            <section class="research-gaps">
+              <h3>Research gaps</h3>
+              <ol class="labeled-rows">
+                <li><b>G1</b><span>Detection accuracy as call quality changes</span></li>
+                <li><b>G2</b><span>Whether face and voice help when one stream is degraded</span></li>
+                <li><b>G3</b><span>Resource cost of continuous detection on a phone</span></li>
+              </ol>
+            </section>
+            <section class="proposed-design">
+              <h3>Proposed on-phone design</h3>
+              <div class="stream-inputs">
+                <p><strong>Face</strong><br>Estimate video quality</p>
+                <p><strong>Voice</strong><br>Estimate audio quality</p>
+              </div>
+              <p class="fusion">Give more weight to the clearer stream.</p>
+              <ul class="outcomes" aria-label="Possible outputs">
+                <li>Genuine</li><li>Suspicious</li><li>Cannot verify</li>
+              </ul>
+              <p class="foot">Return “Cannot verify” when both streams are too poor.</p>
+            </section>
+          </div>
+          <figure class="call-mockups">
+            <div>
+              <img src="assets/Zalo%20Video%20Call%20Deepfake%20Detection-1.png" alt="Zalo call mockup with a status banner in the upper corner" width="941" height="1672">
+              <img src="assets/Zalo%20Call%20with%20Deepfake%20Verification-2.png" alt="Zalo call mockup with a verification banner below the caller" width="941" height="1672">
+              <img src="assets/Zalo%20Deepfake%20Detection%20Call-3.png" alt="Zalo call mockup with facial landmarks and a score panel" width="941" height="1672">
+            </div>
+            <figcaption>Interface mockups. Scores are illustrative.</figcaption>
+          </figure>
+        </div>
+        <span class="slide-index" aria-hidden="true">04</span>
+        <template class="speaker-script">
+          <p>Our research focuses on three gaps in the current evidence.</p>
+          <p>First, we do not yet have enough evidence about how deepfake detection performs when the quality of a real Zalo call changes. We also need to test whether knowing the quality can improve detection.</p>
+          <p>Second, we want to know whether combining face and voice is actually helpful when one of these streams becomes unclear or degraded.</p>
+          <p>Third, even if a detector is accurate, can a smartphone run it continuously during a call without using too much energy or generating too much heat?</p>
+          <p>To investigate these questions, we propose a quality-aware detection approach.</p>
+          <p>The idea has three steps.</p>
+          <p>First, the system estimates the quality of the face and voice streams separately. For example, it checks whether the video is blurry or whether the audio is noisy.</p>
+          <p>Second, it gives more importance to the stream that currently has better quality. If the video is unclear but the voice is clear, the system should rely more on the voice.</p>
+          <p>Finally, if both streams are too poor to make a reliable decision, the system should show <strong>“Cannot verify”</strong> instead of making a guess.</p>
+          <p>We also aim to run lightweight models directly on the phone, so private calls do not need to be sent to an external server.</p>
+          <p>This is a proposed design for Zalo, not a claim that we will build or integrate a finished feature into the application.</p>
+          <p>The next step is to turn these ideas into questions that we can test.</p>
+        </template>
+      </article>
+
+      <article class="slide" id="slide-5" data-title="Research questions and hypotheses" aria-labelledby="title-5">
+        <header class="slide-header"><h2 id="title-5">Research questions and hypotheses</h2></header>
+        <div class="slide-body">
+          <div class="two-column research-questions">
+            <section>
+              <h3><small>RQ1</small> Quality awareness</h3>
+              <p>Does quality awareness improve face-based detection when video quality drops?</p>
+              <p><strong>H1</strong> &nbsp; The quality-aware detector catches more fake samples at the same 1% false-alarm rate. The gain increases as video quality drops.</p>
+            </section>
+            <section>
+              <h3><small>RQ2</small> Face and voice fusion</h3>
+              <p>Does fusion outperform the better single-stream detector when one stream is degraded?</p>
+              <p><strong>H2</strong> &nbsp; Fusion catches more fake samples. The largest gain occurs when one stream is poor and the other is clear.</p>
+            </section>
+          </div>
+          <p class="takeaway">Additional measurements include energy use, battery drain and device temperature.</p>
+        </div>
+        <span class="slide-index" aria-hidden="true">05</span>
+        <template class="speaker-script">
+          <p>We have two main research questions.</p>
+          <p>The first question is about quality awareness.</p>
+          <p>When call quality becomes poor, can a face detector perform better if it knows how clear the video is?</p>
+          <p>Our first hypothesis, H1, is that a quality-aware face detector will catch more fake samples than the same detector without quality awareness.</p>
+          <p>To make the comparison fair, both detectors must have the same false-alarm rate. We set this rate at one percent, meaning that no more than one percent of genuine samples should be incorrectly flagged as fake.</p>
+          <p>We also predict that the improvement will become larger as video quality gets worse.</p>
+          <p>Our second question is about combining face and voice.</p>
+          <p>When one stream is degraded, does using both streams help more than relying on the better single-stream detector?</p>
+          <p>Our hypothesis, H2, is that the combined detector will catch more fake samples, especially when one stream is poor but the other remains clear.</p>
+          <p>Besides these two questions, we will also measure the practical cost of running detection on a phone. This includes energy consumption, battery use, and device temperature.</p>
+          <p>We do not set a separate hypothesis for this part. Instead, we will report the measurements and their uncertainty.</p>
+          <p>Overall, the research is specific because it has two testable questions. It is feasible because we use public datasets, controlled recordings, and a limited number of phones.</p>
+          <p>Its contribution is not a completely new detection algorithm. It is new evidence about detection under real Zalo call conditions, together with measurements of the cost on a smartphone.</p>
+        </template>
+      </article>
+
+      <article class="slide methodology" id="slide-6" data-title="Research approach and data collection" aria-labelledby="title-6">
+        <header class="slide-header"><h2 id="title-6">Research approach and data collection</h2></header>
+        <div class="slide-body">
+          <p class="lead">Quantitative experimental research</p>
+          <div class="two-column experiment-strands">
+            <section>
+              <h3>A. Detection performance</h3>
+              <p>Evaluate face, voice and fused detectors offline on recorded calls to answer RQ1 and RQ2.</p>
+            </section>
+            <section>
+              <h3>B. On-phone cost</h3>
+              <p>Compare detector off, a small model and a larger model during live Zalo calls. The Android test uses video only.</p>
+              <p>Measure energy use, battery drain and temperature.</p>
+            </section>
+          </div>
+          <div class="data-sources">
+            <h3>Data sources</h3>
+            <p><strong>Secondary</strong> &nbsp; Public deepfake datasets and benchmarks</p>
+            <p><strong>Primary</strong> &nbsp; Controlled calls with about 60 consenting volunteers across Wi-Fi, 4G and slower connections</p>
+            <p>Simulated cases cover a fake face, a fake voice or both.</p>
+          </div>
+          <div class="recording" aria-label="A sender-side original passes through Zalo compression to a receiver-side recording">
+            <div><strong>Sender recording</strong><span>Original reference</span></div>
+            <span class="connector" aria-hidden="true"></span>
+            <div><strong>Receiver recording</strong><span>After Zalo processing and compression</span></div>
+          </div>
+        </div>
+        <span class="slide-index" aria-hidden="true">06</span>
+        <template class="speaker-script">
+          <p>Now let's move to the methodology.</p>
+          <p>Our study uses a quantitative experimental approach because we want to measure detection performance and phone resource consumption.</p>
+          <p>We divide the experiments into two strands.</p>
+          <p>The first strand evaluates detection performance. We use recorded calls to compare three settings: face only, voice only, and face combined with voice. This strand answers our two research questions.</p>
+          <p>The second strand measures the cost of running detection on real phones during live Zalo calls. We compare three conditions: no detector, a small model, and a larger model.</p>
+          <p>There is one practical limitation. In our planned Android setup, we do not rely on capturing Zalo's internal call audio. Therefore, the live on-phone test focuses on video. The voice component is evaluated separately using recorded audio.</p>
+          <p>For data collection, we use both secondary and primary data.</p>
+          <p>Secondary data comes from public deepfake datasets for faces and voices, as well as public benchmarks for external evaluation.</p>
+          <p>Primary data comes from approximately 60 volunteers who make controlled Zalo calls using Wi-Fi, 4G, and slower network conditions.</p>
+          <p>We create three types of simulated calls: fake face, fake voice, and both face and voice manipulated. All participants provide consent.</p>
+          <p>We record both sides of each call. The sender-side recording serves as the original reference. The receiver-side recording shows what remains after Zalo processes and compresses the call.</p>
+          <p>This receiver-side recording is especially important because it is closer to what a real detection system would receive.</p>
+          <p>These recordings will be used for our own training and testing.</p>
+        </template>
+      </article>
+
+      <article class="slide" id="slide-7" data-title="Sampling strategy" aria-labelledby="title-7">
+        <header class="slide-header"><h2 id="title-7">Sampling strategy</h2></header>
+        <div class="slide-body">
+          <p class="lead">Target population: Zalo users in Vietnam</p>
+          <table aria-labelledby="title-7">
+            <thead><tr><th scope="col">Sample</th><th scope="col">Selection method</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">About 60 volunteers</th><td>Convenience and quota sampling across ages, genders and phone types</td></tr>
+              <tr><th scope="row">Smartphones</th><td>Purposive sampling</td></tr>
+              <tr><th scope="row">Deepfake tools</th><td>Purposive selection</td></tr>
+              <tr><th scope="row">Recordings and public clips</th><td>Predefined selection criteria</td></tr>
+            </tbody>
+          </table>
+          <p class="takeaway">Sampling bias limits how well the sample represents all Zalo users.</p>
+        </div>
+        <span class="slide-index" aria-hidden="true">07</span>
+        <template class="speaker-script">
+          <p>Our target population is Zalo users in Vietnam.</p>
+          <p>However, we do not have access to a complete list of all Zalo users. So we recruit approximately 60 volunteers using convenience and quota sampling.</p>
+          <p>This allows us to include people from different age groups, genders, and phone types.</p>
+          <p>We also select smartphones and deepfake tools purposively, based on their relevance to the study.</p>
+          <p>For recordings and public benchmarks, we use predefined selection criteria to make sure that the samples cover the conditions we want to test.</p>
+          <p>This approach is practical for a four-month study, but it may introduce sampling bias.</p>
+          <p>Therefore, we will not claim that our sample represents all Zalo users.</p>
+        </template>
+      </article>
+
+      <article class="slide analysis" id="slide-8" data-title="Data analysis and hypothesis testing" aria-labelledby="title-8">
+        <header class="slide-header"><h2 id="title-8">Data analysis and hypothesis testing</h2></header>
+        <div class="slide-body">
+          <ol class="steps analysis-steps" aria-label="Analysis pipeline">
+            <li>Validate</li><li>Prepare</li><li>Label</li><li>Evaluate</li>
+          </ol>
+          <div class="two-column analysis-columns">
+            <section>
+              <h3>Detector comparisons</h3>
+              <ul class="labeled-rows">
+                <li><b>H1</b><span>Quality-aware face detector vs. standard face detector</span></li>
+                <li><b>H2</b><span>Face and voice fusion vs. best single-stream detector</span></li>
+              </ul>
+            </section>
+            <section>
+              <h3>Evaluation rules</h3>
+              <ul class="accent-list">
+                <li>Same test clips and 1% false-alarm rate</li>
+                <li>Paired McNemar test on binary predictions</li>
+                <li>Participant-level cluster bootstrap confidence intervals</li>
+              </ul>
+            </section>
+          </div>
+          <p class="takeaway">Report energy use, battery drain and temperature with confidence intervals. Phone comparisons are descriptive.</p>
+        </div>
+        <span class="slide-index" aria-hidden="true">08</span>
+        <template class="speaker-script">
+          <p>After collecting the data, we first check its quality.</p>
+          <p>We verify that the recordings are genuine study recordings, that they meet our selection criteria, that consent has been obtained, and that the required data is complete.</p>
+          <p>We then label the clips by their conditions, such as face quality, voice quality, and whether the sample is real or fake.</p>
+          <p>We define the quality levels and evaluation rules before testing. This helps prevent us from choosing conditions just because they produce better results.</p>
+          <p>For H1, we compare the quality-aware face detector with the standard face detector.</p>
+          <p>For H2, we compare the combined face-and-voice detector with the better single-stream detector.</p>
+          <p>In both cases, the detectors are evaluated on the same test clips. This is important because we want to compare their performance under exactly the same conditions.</p>
+          <p>We measure how many fake samples each detector catches while keeping the false-alarm rate at one percent.</p>
+          <p>Because the predictions are paired, we use a paired statistical comparison, including McNemar's test for binary predictions. We also use participant-level cluster bootstrap confidence intervals to account for the fact that multiple clips may come from the same person.</p>
+          <p>For the phone-cost experiment, we report energy consumption, battery use, and temperature with confidence intervals.</p>
+          <p>Since the number of phones in each price group is limited, we treat those results as descriptive measurements rather than making broad statistical claims about all smartphones.</p>
+        </template>
+      </article>
+
+      <article class="slide" id="slide-9" data-title="Validity and reliability" aria-labelledby="title-9">
+        <header class="slide-header"><h2 id="title-9">Validity and reliability</h2></header>
+        <div class="slide-body">
+          <table aria-labelledby="title-9">
+            <thead><tr><th scope="col">Criterion</th><th scope="col">How we address it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Dependability</th><td>Follow a fixed protocol and repeat experimental runs.</td></tr>
+              <tr><th scope="row">Confirmability</th><td>Lock the test set and predefine the metrics.</td></tr>
+              <tr><th scope="row">Credibility</th><td>Verify labels and compare detectors on the same clips.</td></tr>
+              <tr><th scope="row">Transferability</th><td>Test across phones, public datasets and tools held out of training.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <span class="slide-index" aria-hidden="true">09</span>
+        <template class="speaker-script">
+          <p>We also need to make sure that our findings are trustworthy.</p>
+          <p>We use the four criteria introduced in the course.</p>
+          <p>First, <strong>dependability</strong>. We follow a fixed experimental protocol and repeat the experiments, so that the procedure is consistent.</p>
+          <p>Second, <strong>confirmability</strong>. We lock the test set and define our evaluation metrics before testing. This reduces the chance of changing the evaluation to favor our expected results.</p>
+          <p>Third, <strong>credibility</strong>. We verify the labels and compare detectors using the same test clips and appropriate statistical methods.</p>
+          <p>Finally, <strong>transferability</strong>. We test different phone types, public datasets, and deepfake tools that were not used during training.</p>
+          <p>These steps help us understand not only whether the approach works, but also under which conditions the findings may apply.</p>
+        </template>
+      </article>
+
+      <article class="slide" id="slide-10" data-title="Methodological justification and ethics" aria-labelledby="title-10">
+        <header class="slide-header"><h2 id="title-10">Methodological justification and ethics</h2></header>
+        <div class="slide-body two-column methods-and-ethics">
+          <section>
+            <h3>Why this methodology?</h3>
+            <ul class="accent-list">
+              <li>Experiments measure accuracy and resource use.</li>
+              <li>Controlled calls capture the effects of Zalo processing.</li>
+              <li>An Android prototype measures on-phone cost.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Ethical safeguards</h3>
+            <ul class="accent-list">
+              <li>Informed consent from all volunteers</li>
+              <li>Simulated study calls only</li>
+              <li>Restricted access and secure storage</li>
+              <li>Deletion under the approved retention plan</li>
+            </ul>
+          </section>
+        </div>
+        <span class="slide-index" aria-hidden="true">10</span>
+        <template class="speaker-script">
+          <p>Why did we choose this methodology?</p>
+          <p>A survey can tell us what users think about deepfakes, but it cannot tell us how accurate a detector is or how much energy it consumes.</p>
+          <p>That is why controlled experiments are more suitable for our research questions.</p>
+          <p>We also need recordings that reflect the processing of a real calling platform. Since we cannot directly modify Zalo's internal call pipeline, we use controlled calls and an Android prototype as a measurement tool.</p>
+          <p>The prototype helps us measure the cost of running detection on a phone. It is not a finished Zalo integration.</p>
+          <p>Ethics is also important in this study.</p>
+          <p>We only use volunteers who have given informed consent. The simulated deepfakes are created using participants who have agreed to take part. We do not use real scam calls or intercept private conversations.</p>
+          <p>The recordings are used only for this research. Access is restricted to the research team, and the data is stored securely and deleted according to the approved retention plan.</p>
+        </template>
+      </article>
+
+      <article class="slide closing dark" id="slide-11" data-title="Expected contributions and generalization" aria-labelledby="title-11">
+        <header class="slide-header"><h2 id="title-11">Expected contributions and generalization</h2></header>
+        <div class="slide-body">
+          <div class="two-column closing-columns">
+            <section>
+              <h3>Expected contributions</h3>
+              <ul class="accent-list">
+                <li>Evidence on quality-aware detection</li>
+                <li>Evidence on face and voice fusion</li>
+                <li>Measurements of on-phone resource use</li>
+                <li>A design proposal for Zalo</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Limits on generalization</h3>
+              <ul class="accent-list">
+                <li>Live tests cover video only.</li>
+                <li>The study includes a limited set of phones and participants.</li>
+                <li>The prototype operates outside Zalo’s internal call pipeline.</li>
+                <li>Deepfake tools continue to evolve.</li>
+              </ul>
+            </section>
+          </div>
+          <p class="closing-message">A reliable detector should know when it <em>cannot verify.</em></p>
+        </div>
+        <span class="slide-index" aria-hidden="true">11</span>
+        <template class="speaker-script">
+          <p>To conclude, this study aims to produce research evidence, not a finished product.</p>
+          <p>We expect four main contributions.</p>
+          <p>First, evidence about how changing call quality affects deepfake detection, and whether quality awareness can improve performance.</p>
+          <p>Second, evidence about whether combining face and voice provides an advantage when one stream is degraded.</p>
+          <p>Third, measurements of the energy, battery, and temperature costs of running detection on real phones.</p>
+          <p>And finally, a design proposal that could inform a future deepfake detection feature in Zalo.</p>
+          <p>The research questions may also be relevant to other calling applications and smartphone manufacturers.</p>
+          <p>However, we should be careful about generalization. Our results will come from Zalo, a limited number of phone types, and the deepfake tools included in our experiments. We cannot assume that the same results will automatically apply to every platform.</p>
+          <p>There are also practical limitations. Our live phone test focuses on video, our prototype does not access Zalo's internal call pipeline, and deepfake generation tools continue to change.</p>
+          <p>Let me return to the situation from the beginning.</p>
+          <p>When someone calls you, the quality of the video and voice may change from one moment to another. A detector should not simply make a decision when the evidence is unclear.</p>
+          <p>Sometimes, the most reliable response is to say: <strong>Cannot verify.</strong></p>
+        </template>
+      </article>
+
+      <article class="slide thank-you dark" id="slide-12" data-title="Thank you" aria-labelledby="title-12">
+        <div class="slide-body">
+          <img src="assets/zalo-icon.png" alt="" width="68" height="68">
+          <h2 id="title-12">Thank <em>you</em></h2>
+          <p>Questions?</p>
+        </div>
+        <span class="slide-index" aria-hidden="true">12</span>
+        <template class="speaker-script">
+          <p>Thank you for listening. We welcome your questions.</p>
+        </template>
+      </article>
     </div>
   </main>
   <nav class="controls" aria-label="Presentation controls">
     <button type="button" id="previous" aria-label="Previous slide" title="Previous slide (Left arrow)">&#8249;</button>
-    <span id="slide-counter" aria-live="polite">1 / 17</span>
+    <span id="slide-counter" aria-live="polite">1 / 12</span>
     <button type="button" id="next" aria-label="Next slide" title="Next slide (Right arrow)">&#8250;</button>
   </nav>
   <div class="progress" aria-hidden="true"><span></span></div>
