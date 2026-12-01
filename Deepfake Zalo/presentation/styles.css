@@ -125,6 +125,12 @@ button:disabled { cursor: default; opacity: .36; }
   height: 100%;
   align-items: center;
 }
+.cover .slide-body { display: flex; flex-direction: column; justify-content: center; height: 100%; padding-left: 20px; }
+.cover .course { color: var(--cyan); font-size: 20px; font-weight: 750; letter-spacing: .06em; margin-bottom: 36px; }
+.cover h1 { font-size: 88px; line-height: 1.02; }
+.cover .group { margin-top: 56px; padding-top: 18px; border-top: 1px solid #7390bb; max-width: 520px; font-size: 28px; font-weight: 700; color: #f5f8ff; }
+.opening h2 { font-size: 60px; }
+.opening h2 + .subtitle { margin-top: 18px; }
 .course { display: flex; align-items: center; gap: 12px; }
 .opening .course {
   color: var(--cyan);

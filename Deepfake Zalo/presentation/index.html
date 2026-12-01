@@ -19,11 +19,22 @@
   </header>
   <main class="stage" aria-label="Presentation">
     <div class="deck">
-      <article class="slide opening dark" id="slide-1" data-title="Context and motivation" aria-labelledby="title-1">
+      <article class="slide cover dark" id="slide-1" data-title="Cover" aria-labelledby="title-1">
+        <div class="slide-body">
+          <p class="course"><img src="assets/zalo-icon.png" alt="Zalo" width="48" height="48"> Research Methods</p>
+          <h1 id="title-1">Deepfake detection<br> for <em>Zalo video calls</em></h1>
+          <p class="group">Group 8</p>
+        </div>
+        <template class="speaker-script">
+          <p>Good morning, teacher and everyone.</p>
+          <p>We are Group 8. Today, we will present our research on detecting deepfakes in Zalo video calls, directly on the user's phone, while the call is happening.</p>
+        </template>
+      </article>
+
+      <article class="slide opening dark" id="slide-2" data-title="Context and motivation" aria-labelledby="title-2">
         <div class="slide-body">
           <div class="opening-copy">
-            <p class="course"><img src="assets/zalo-icon.png" alt="Zalo" width="48" height="48"> Research Methods</p>
-            <h1 id="title-1">Deepfake detection<br> for <em>Zalo video calls</em></h1>
+            <h2 id="title-2">Why this problem matters</h2>
             <p class="subtitle">Can a phone detect deepfakes using face and voice while a call is in progress?</p>
             <dl class="statistics">
               <div><dt>24,000+</dt><dd>online fraud cases in Vietnam, 2020–2025</dd></div>
@@ -33,13 +44,12 @@
             <p class="slide-sources">Sources <a href="https://baochinhphu.vn/toi-pham-mang-gay-thiet-hai-gan-40000-ty-dong-giai-doan-2020-2025-102251229175200352.htm">Vietnam Government Portal, 2025</a> · <a href="https://ir.vng.com.vn/vi/financials/earnings-release/q3-2026">VNG, Q3 2026</a></p>
           </div>
           <figure class="call-figure">
-            <img src="assets/video%20call%20zalo.png" alt="Illustrative Zalo video call showing a woman and a caller thumbnail" width="941" height="1672">
-            <figcaption>Illustrative Zalo call</figcaption>
+            <img src="assets/Zalo Video Call Deepfake Detection-2.png" alt="Illustrative Zalo video call showing a woman and a caller thumbnail" width="941" height="1672">
+            <!-- <figcaption>Illustrative Zalo call</figcaption> -->
           </figure>
         </div>
+        <span class="slide-index" aria-hidden="true">02</span>
         <template class="speaker-script">
-          <p>Good morning, teacher and everyone.</p>
-          <p>Today, we will present our research on detecting deepfakes in Zalo video calls, directly on the user's phone, while the call is happening.</p>
           <p>Let me start with a familiar situation.</p>
           <p>Imagine that your mother calls you on Zalo. She looks worried and asks you to transfer money urgently. You recognize her face, and you hear her voice. So you believe her.</p>
           <p>But what if the person on the screen is not your mother? What if both her face and voice have been generated or manipulated by AI?</p>
@@ -57,8 +67,8 @@
         </template>
       </article>
 
-      <article class="slide" id="slide-2" data-title="How does a deepfake detector work?" aria-labelledby="title-2">
-        <header class="slide-header"><h2 id="title-2">How does a deepfake detector work?</h2></header>
+      <article class="slide" id="slide-3" data-title="How does a deepfake detector work?" aria-labelledby="title-3">
+        <header class="slide-header"><h2 id="title-3">How does a deepfake detector work?</h2></header>
         <div class="slide-body">
           <ol class="steps detector-steps">
             <li><h3>Real and fake examples</h3><p>Train on genuine and manipulated faces and voices.</p></li>
@@ -82,7 +92,7 @@
             </div>
           </div>
         </div>
-        <span class="slide-index" aria-hidden="true">02</span>
+        <span class="slide-index" aria-hidden="true">03</span>
         <template class="speaker-script">
           <p>Before looking at existing solutions, let's briefly understand how a deepfake detector works.</p>
           <p>The basic idea is quite simple.</p>
@@ -100,10 +110,10 @@
         </template>
       </article>
 
-      <article class="slide" id="slide-3" data-title="Existing solutions" aria-labelledby="title-3">
-        <header class="slide-header"><h2 id="title-3">Existing solutions</h2></header>
+      <article class="slide" id="slide-4" data-title="Existing solutions" aria-labelledby="title-4">
+        <header class="slide-header"><h2 id="title-4">Existing solutions</h2></header>
         <div class="slide-body">
-          <table aria-labelledby="title-3">
+          <table aria-labelledby="title-4">
             <thead><tr><th scope="col">Solution family</th><th scope="col">What it checks</th><th scope="col">Where or how it runs</th></tr></thead>
             <tbody>
               <tr><th scope="row">Enterprise tools</th><td>Face, voice or both</td><td>Often cloud-based</td></tr>
@@ -115,7 +125,7 @@
           <p class="takeaway">Existing models already combine face and voice. Performance under changing call quality remains an open question.</p>
           <p class="slide-sources">Examples <a href="https://learn.microsoft.com/en-us/microsoft-365-app-certification/teams/reality-defender-realmeeting">RealMeeting</a> · <a href="https://iknow-dl.service.hihonor.com/ctkbfm/applet/simulator/en-us15880008/index.html">HONOR</a> · <a href="https://arxiv.org/abs/2210.06186">GOTCHA</a> · <a href="https://arxiv.org/abs/2602.00209">Multimodal fusion</a></p>
         </div>
-        <span class="slide-index" aria-hidden="true">03</span>
+        <span class="slide-index" aria-hidden="true">04</span>
         <template class="speaker-script">
           <p>Now, what solutions already exist?</p>
           <p>We reviewed four main groups.</p>
@@ -137,8 +147,8 @@
         </template>
       </article>
 
-      <article class="slide dark" id="slide-4" data-title="Research gap and proposed idea" aria-labelledby="title-4">
-        <header class="slide-header"><h2 id="title-4">Quality-aware detection</h2></header>
+      <article class="slide dark" id="slide-5" data-title="Research gap and proposed idea" aria-labelledby="title-5">
+        <header class="slide-header"><h2 id="title-5">Quality-aware detection</h2></header>
         <div class="slide-body two-column gap-and-design">
           <div class="design-details">
             <section class="research-gaps">
@@ -167,7 +177,7 @@
             <figcaption>Illustrative interface for video warnings.</figcaption>
           </figure>
         </div>
-        <span class="slide-index" aria-hidden="true">04</span>
+        <span class="slide-index" aria-hidden="true">05</span>
         <template class="speaker-script">
           <p>Our research focuses on three gaps in the current evidence.</p>
           <p>First, we do not yet have enough evidence about how deepfake detection performs when the quality of a real Zalo call changes. We also need to test whether knowing the quality can improve detection.</p>
@@ -184,8 +194,8 @@
         </template>
       </article>
 
-      <article class="slide" id="slide-5" data-title="Research questions and hypotheses" aria-labelledby="title-5">
-        <header class="slide-header"><h2 id="title-5">Research questions and hypotheses</h2></header>
+      <article class="slide" id="slide-6" data-title="Research questions and hypotheses" aria-labelledby="title-6">
+        <header class="slide-header"><h2 id="title-6">Research questions and hypotheses</h2></header>
         <div class="slide-body">
           <div class="two-column research-questions">
             <section>
@@ -201,7 +211,7 @@
           </div>
           <p class="takeaway">Additional measurements include energy use, battery drain and device temperature.</p>
         </div>
-        <span class="slide-index" aria-hidden="true">05</span>
+        <span class="slide-index" aria-hidden="true">06</span>
         <template class="speaker-script">
           <p>We have two main research questions.</p>
           <p>The first question is about quality awareness.</p>
@@ -219,8 +229,8 @@
         </template>
       </article>
 
-      <article class="slide methodology" id="slide-6" data-title="Research approach and data collection" aria-labelledby="title-6">
-        <header class="slide-header"><h2 id="title-6">Research approach and data collection</h2></header>
+      <article class="slide methodology" id="slide-7" data-title="Research approach and data collection" aria-labelledby="title-7">
+        <header class="slide-header"><h2 id="title-7">Research approach and data collection</h2></header>
         <div class="slide-body">
           <p class="lead">Quantitative experimental research</p>
           <div class="two-column experiment-strands">
@@ -246,7 +256,7 @@
             <div><strong>Receiver recording</strong><span>After Zalo processing and compression</span></div>
           </div>
         </div>
-        <span class="slide-index" aria-hidden="true">06</span>
+        <span class="slide-index" aria-hidden="true">07</span>
         <template class="speaker-script">
           <p>Now let's move to the methodology.</p>
           <p>Our study uses a quantitative experimental approach because we want to measure detection performance and phone resource consumption.</p>
@@ -264,11 +274,11 @@
         </template>
       </article>
 
-      <article class="slide" id="slide-7" data-title="Sampling strategy" aria-labelledby="title-7">
-        <header class="slide-header"><h2 id="title-7">Sampling strategy</h2></header>
+      <article class="slide" id="slide-8" data-title="Sampling strategy" aria-labelledby="title-8">
+        <header class="slide-header"><h2 id="title-8">Sampling strategy</h2></header>
         <div class="slide-body">
           <p class="lead">Target population: Zalo users in Vietnam</p>
-          <table aria-labelledby="title-7">
+          <table aria-labelledby="title-8">
             <thead><tr><th scope="col">Sample</th><th scope="col">Selection method</th></tr></thead>
             <tbody>
               <tr><th scope="row">About 60 volunteers</th><td>Convenience and quota sampling across ages, genders and phone types</td></tr>
@@ -279,7 +289,7 @@
           </table>
           <p class="takeaway">Sampling bias limits how well the sample represents all Zalo users.</p>
         </div>
-        <span class="slide-index" aria-hidden="true">07</span>
+        <span class="slide-index" aria-hidden="true">08</span>
         <template class="speaker-script">
           <p>Our target population is Zalo users in Vietnam.</p>
           <p>However, we do not have access to a complete list of all Zalo users. So we recruit approximately 60 volunteers using convenience and quota sampling.</p>
@@ -291,8 +301,8 @@
         </template>
       </article>
 
-      <article class="slide analysis" id="slide-8" data-title="Data analysis and hypothesis testing" aria-labelledby="title-8">
-        <header class="slide-header"><h2 id="title-8">Data analysis and hypothesis testing</h2></header>
+      <article class="slide analysis" id="slide-9" data-title="Data analysis and hypothesis testing" aria-labelledby="title-9">
+        <header class="slide-header"><h2 id="title-9">Data analysis and hypothesis testing</h2></header>
         <div class="slide-body">
           <ol class="steps analysis-steps" aria-label="Analysis pipeline">
             <li>Validate</li><li>Prepare</li><li>Label</li><li>Evaluate</li>
@@ -316,7 +326,7 @@
           </div>
           <p class="takeaway">Report energy use, battery drain and temperature with confidence intervals. Phone comparisons are descriptive.</p>
         </div>
-        <span class="slide-index" aria-hidden="true">08</span>
+        <span class="slide-index" aria-hidden="true">09</span>
         <template class="speaker-script">
           <p>After collecting the data, we first check its quality.</p>
           <p>We verify that the recordings are genuine study recordings, that they meet our selection criteria, that consent has been obtained, and that the required data is complete.</p>
@@ -332,10 +342,10 @@
         </template>
       </article>
 
-      <article class="slide" id="slide-9" data-title="Validity and reliability" aria-labelledby="title-9">
-        <header class="slide-header"><h2 id="title-9">Validity and reliability</h2></header>
+      <article class="slide" id="slide-10" data-title="Validity and reliability" aria-labelledby="title-10">
+        <header class="slide-header"><h2 id="title-10">Validity and reliability</h2></header>
         <div class="slide-body">
-          <table aria-labelledby="title-9">
+          <table aria-labelledby="title-10">
             <thead><tr><th scope="col">Criterion</th><th scope="col">How we address it</th></tr></thead>
             <tbody>
               <tr><th scope="row">Dependability</th><td>Follow a fixed protocol and repeat experimental runs.</td></tr>
@@ -345,7 +355,7 @@
             </tbody>
           </table>
         </div>
-        <span class="slide-index" aria-hidden="true">09</span>
+        <span class="slide-index" aria-hidden="true">10</span>
         <template class="speaker-script">
           <p>We also need to make sure that our findings are trustworthy.</p>
           <p>We use the four criteria introduced in the course.</p>
@@ -357,8 +367,8 @@
         </template>
       </article>
 
-      <article class="slide" id="slide-10" data-title="Methodological justification and ethics" aria-labelledby="title-10">
-        <header class="slide-header"><h2 id="title-10">Methodological justification and ethics</h2></header>
+      <article class="slide" id="slide-11" data-title="Methodological justification and ethics" aria-labelledby="title-11">
+        <header class="slide-header"><h2 id="title-11">Methodological justification and ethics</h2></header>
         <div class="slide-body two-column methods-and-ethics">
           <section>
             <h3>Why this methodology?</h3>
@@ -378,7 +388,7 @@
             </ul>
           </section>
         </div>
-        <span class="slide-index" aria-hidden="true">10</span>
+        <span class="slide-index" aria-hidden="true">11</span>
         <template class="speaker-script">
           <p>Why did we choose this methodology?</p>
           <p>A survey can tell us what users think about deepfakes, but it cannot tell us how accurate a detector is or how much energy it consumes.</p>
@@ -391,8 +401,8 @@
         </template>
       </article>
 
-      <article class="slide closing dark" id="slide-11" data-title="Expected contributions and generalization" aria-labelledby="title-11">
-        <header class="slide-header"><h2 id="title-11">Expected contributions and generalization</h2></header>
+      <article class="slide closing dark" id="slide-12" data-title="Expected contributions and generalization" aria-labelledby="title-12">
+        <header class="slide-header"><h2 id="title-12">Expected contributions and generalization</h2></header>
         <div class="slide-body">
           <div class="two-column closing-columns">
             <section>
@@ -416,7 +426,7 @@
           </div>
           <p class="closing-message">A reliable detector should know when it <em>cannot verify.</em></p>
         </div>
-        <span class="slide-index" aria-hidden="true">11</span>
+        <span class="slide-index" aria-hidden="true">12</span>
         <template class="speaker-script">
           <p>To conclude, this study aims to produce research evidence, not a finished product.</p>
           <p>We expect four main contributions.</p>
@@ -433,13 +443,13 @@
         </template>
       </article>
 
-      <article class="slide thank-you dark" id="slide-12" data-title="Thank you" aria-labelledby="title-12">
+      <article class="slide thank-you dark" id="slide-13" data-title="Thank you" aria-labelledby="title-13">
         <div class="slide-body">
           <img src="assets/zalo-icon.png" alt="" width="68" height="68">
-          <h2 id="title-12">Thank <em>you</em></h2>
+          <h2 id="title-13">Thank <em>you</em></h2>
           <p>Questions?</p>
         </div>
-        <span class="slide-index" aria-hidden="true">12</span>
+        <span class="slide-index" aria-hidden="true">13</span>
         <template class="speaker-script">
           <p>Thank you for listening. We welcome your questions.</p>
         </template>
@@ -448,7 +458,7 @@
   </main>
   <nav class="controls" aria-label="Presentation controls">
     <button type="button" id="previous" aria-label="Previous slide" title="Previous slide (Left arrow)">&#8249;</button>
-    <span id="slide-counter" aria-live="polite">1 / 12</span>
+    <span id="slide-counter" aria-live="polite">1 / 13</span>
     <button type="button" id="next" aria-label="Next slide" title="Next slide (Right arrow)">&#8250;</button>
   </nav>
   <div class="progress" aria-hidden="true"><span></span></div>

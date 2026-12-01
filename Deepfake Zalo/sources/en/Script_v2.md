@@ -16,17 +16,13 @@
 
 ### Speaking script
 
-Good morning, teacher and everyone.
+Good morning, professor and everyone. We are group 8. Today, we will present our research on detecting deepfakes in Zalo video calls.
 
-Today, we will present our research on detecting deepfakes in Zalo video calls, directly on the user's phone, while the call is happening.
+Let me start with a simple situation. Imagine that your parents call you on Zalo. They sound worried and ask to to transfer money urgently. And they explain for some reason, they can't receive the money in their account, so they ask you to send it to someone else's account instead. You recognize their face, and you hear their voice. So you believe them.
 
-Let me start with a familiar situation.
+But what if the person on the screen is not your parent? What if their face and voice have been generated or manipulated by AI?
 
-Imagine that your mother calls you on Zalo. She looks worried and asks you to transfer money urgently. You recognize her face, and you hear her voice. So you believe her.
-
-But what if the person on the screen is not your mother? What if both her face and voice have been generated or manipulated by AI?
-
-This is becoming a real concern in Vietnam. Police have reported more than 24,000 online fraud cases since 2020, with losses of nearly 40 trillion dong. They have also warned about scammers using fake faces and voices to impersonate relatives.
+This becomes a real concern in Vietnam. Police have reported more than 24,000 online fraud cases since 2020, with losses of nearly 40 trillion dong. They have also warned about scammers using fake faces and voices to impersonate relatives.
 
 At the same time, Zalo has more than 80 million monthly users, making it an important platform to study.
 
