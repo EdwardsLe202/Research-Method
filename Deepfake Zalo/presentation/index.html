@@ -114,13 +114,35 @@
         <header class="slide-header"><h2 id="title-4">Existing solutions</h2></header>
         <div class="slide-body">
           <table aria-labelledby="title-4">
-            <thead><tr><th scope="col">Solution family</th><th scope="col">What it checks</th><th scope="col">Where or how it runs</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Enterprise tools</th><td>Face, voice or both</td><td>Often cloud-based</td></tr>
-              <tr><th scope="row">Consumer phone tools</th><td>Mainly face</td><td>Users may need to start the check</td></tr>
-              <tr><th scope="row">Active detection</th><td>Facial response to a challenge</td><td>May require app cooperation</td></tr>
-              <tr><th scope="row">Research models</th><td>Face and voice</td><td>Mostly offline evaluation</td></tr>
-            </tbody>
+            <thead>
+  <tr>
+    <th scope="col">Solution family</th>
+    <th scope="col">Detection approach</th>
+    <th scope="col">Main limitation</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <th scope="row">Enterprise tools</th>
+    <td>Real-time audio and video analysis</td>
+    <td>Often cloud-dependent</td>
+  </tr>
+  <tr>
+    <th scope="row">Consumer phone tools</th>
+    <td>Built-in deepfake detection</td>
+    <td>Limited to supported devices</td>
+  </tr>
+  <tr>
+    <th scope="row">Active detection</th>
+    <td>Challenge-based facial verification</td>
+    <td>May require calling-app cooperation</td>
+  </tr>
+  <tr>
+    <th scope="row">Passive AI detection</th>
+    <td>Analyzes existing face and voice streams</td>
+    <td>Mostly evaluated offline or under fixed conditions</td>
+  </tr>
+</tbody>
           </table>
           <p class="takeaway">Existing models already combine face and voice. Performance under changing call quality remains an open question.</p>
           <p class="slide-sources">Examples <a href="https://learn.microsoft.com/en-us/microsoft-365-app-certification/teams/reality-defender-realmeeting">RealMeeting</a> · <a href="https://iknow-dl.service.hihonor.com/ctkbfm/applet/simulator/en-us15880008/index.html">HONOR</a> · <a href="https://arxiv.org/abs/2210.06186">GOTCHA</a> · <a href="https://arxiv.org/abs/2602.00209">Multimodal fusion</a></p>
@@ -154,8 +176,8 @@
             <section class="research-gaps">
               <h3>Research gaps</h3>
               <ol class="labeled-rows">
-                <li><b>G1</b><span>Detection accuracy as call quality changes</span></li>
-                <li><b>G2</b><span>Whether face and voice help when one stream is degraded</span></li>
+                <li><b>G1</b><span>Detection under changing call quality</span></li>
+                <li><b>G2</b><span>Effectiveness of multimodal fusion under stream degradation</span></li>
                 <li><b>G3</b><span>Resource cost of continuous detection on a phone</span></li>
               </ol>
             </section>
@@ -266,7 +288,7 @@
           <p>There is one practical limitation. In our planned Android setup, we do not rely on capturing Zalo's internal call audio. Therefore, the live on-phone test focuses on video. The voice component is evaluated separately using recorded audio.</p>
           <p>For data collection, we use both secondary and primary data.</p>
           <p>Secondary data comes from public deepfake datasets for faces and voices, as well as public benchmarks for external evaluation.</p>
-          <p>Primary data comes from approximately 60 volunteers who make controlled Zalo calls using Wi-Fi, 4G, and slower network conditions.</p>
+          <p>Primary data comes from volunteers who make controlled Zalo calls using Wi-Fi, 4G, and slower network conditions.</p>
           <p>We create three types of simulated calls: fake face, fake voice, and both face and voice manipulated. All participants provide consent.</p>
           <p>We record both sides of each call. The sender-side recording serves as the original reference. The receiver-side recording shows what remains after Zalo processes and compresses the call.</p>
           <p>This receiver-side recording is especially important because it is closer to what a real detection system would receive.</p>
