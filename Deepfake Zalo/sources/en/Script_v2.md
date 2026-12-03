@@ -71,37 +71,17 @@ And this is the problem our research focuses on.
 
 ## Slide 3 – Existing Solutions
 
-### On the slide
-A compact comparison table:
 
-| Solution family | What it checks | Where / how it runs |
-|---|---|---|
-| Enterprise tools | Face and/or voice | Cloud |
-| Consumer phone tools | Mainly face | User-initiated |
-| Active detection | Facial response | Requires app cooperation |
-| Research models | Face and voice | Mostly offline evaluation |
-
-Bottom statement:
-
-**Combining face and voice is not new.**
-
-*Visual: Use four simple icons for cloud, smartphone, active interaction, and research model. Keep examples small or in footnotes.*
 
 ### Speaking script
 
-Existing solutions can be grouped into four main approaches.
+Existing deepfake detection approaches can be divided into two main groups.
 
-First, **enterprise meeting solutions** provide real-time audio and video analysis, but often rely on cloud services.
+First, passive detection analyzes the audio and video streams of a call to identify signs of manipulation. It can be affected when stream's quality drops.
 
-Second, **device-integrated solutions** offer deepfake detection through built-in smartphone features. However, they are limited to supported devices and are not available across phone brands.
+Second, active verification uses additional signals or actions to check whether a person is real. One example is eye reflection analysis.
 
-Third, **active detection approaches** verify users through specific actions, but may require integration with the calling application.
-
-Finally, **passive AI-based detection** analyzes existing audio and video streams to identify deepfakes. However, many studies still evaluate their models under fixed conditions.
-
-So multimodal or real-time detection is not new. The key gap is that real video call quality can fluctuate throughout a conversation, unlike the controlled conditions commonly used in existing evaluations.
-
-This leads us to our research gap.
+In terms of deployment, some solutions run in the cloud, some directly on devices, and others are integrated into calling platforms.
 
 ---
 
@@ -124,17 +104,27 @@ This leads us to our research gap.
 
 ### Speaking script
 
-Our research addresses three gaps: detection under changing call quality, the effectiveness of multimodal fusion under stream degradation, and smartphone efficiency in terms of energy and heat.
+Our research addresses three gaps: detection under changing call quality, the effectiveness of multimodal fusion under stream degradation, and phone efficiency in terms of energy and heat.
 
-To investigate these, we propose a quality-aware detection approach with three steps:
+So, Our research focuses on combining quality-aware detection with on-device processing for Zalo calls.
 
-First, estimate face and voice quality separately.
+To investigate these, we propose a quality-aware detection approach with three components:
 
-Second, prioritize the higher-quality stream.
+First, quality-conditioned face detection.
 
-Finally, if both streams are unreliable, return “Cannot verify” rather than making an uncertain prediction.
+Instead of only detecting whether a video is clear or degraded, we use a quality branch to estimate its quality level.
 
-We also target lightweight on-device models to preserve call privacy without server transmission.
+The quality information is then used to adjust the visual features through a mechanism called FiLM conditioning. This allows the detector to change how it processes visual information under different quality conditions before making a prediction.
+
+Second, quality-aware audio-visual fusion.
+
+We analyze face and voice separately. Each branch produces a prediction and an estimate of how reliable its input is.
+
+The fusion module then gives more weights to the more reliable stream. If both streams are unreliable, the system returns "Cannot verify" instead of making an uncertain decision.
+
+Third, on-device feasibility evaluation.
+
+We measure the computing cost, and energy consumption.
 
 The next step is to turn these ideas into questions that we can test.
 
@@ -165,13 +155,13 @@ At the bottom:
 
 We have two research questions.
 
-**First, quality awareness:** Does knowing video quality improve face detection?
+**First, quality awareness:** Does quality-aware improve face detection?
 
-H1 predicts better fake detection, especially as video quality drops.
+H1 predicts that our proposed detector will catch more fake samples, especially as video quality drops.
 
 **Second, multimodal detection:** Can combining face and voice outperform the better single-stream detector when one stream is degraded?
 
-H2 predicts that it can, especially when one stream is poor but the other remains clear.
+H2 predicts that it can, as the degrade stream can still contribute to the prediction.
 
 We also measure smartphone energy use, battery consumption, and temperature.
 ---
@@ -209,15 +199,23 @@ We use a **quantitative experimental approach** to measure detection performance
 
 Our experiments have two parts.
 
-**First, detection:** Using recorded calls, we compare face-only, voice-only, and combined detection to answer our first two research questions.
+**First, detection performance:**
 
-**Second, phone efficiency:** We compare no detector, a small model, and a larger model during live Zalo calls.
+For RQ1, we compare 3 face detectors: standard detector, detector trained with compression-augmented training data ans our proposed quality-aware. All 3 use the same visual backbone so that we can compare the effect of quality conditioning.
+
+For RQ2, we compare face-only, voice-only and combine audio-visual detection
+
+**Second, phone efficiency:** We measure resource usage under three conditions: no detector, a small model, and a large model.
 
 For data, we use both public datasets and our own recordings.
 
-For primary data, around **60 volunteers** make controlled Zalo calls over Wi-Fi, 4G, and slower networks. We simulate three cases: fake face, fake voice, and both manipulated. All participants give consent.
+Public deepfake datasets provide the main source for model training and controlled compression experiments. We create versions of the same videos at different compression levels while keeping their real-or-fake labels unchanged.
 
-We record both sides: the sender-side recording provides the original reference, while the receiver-side recording captures Zalo's processed and compressed output. This better represents what a real detector would receive.
+For primary data, we collect recordings from around **60 volunteers** who agree to participate. 
+
+We test three scenarios: fake face, fake voice, and both. We make these calls over Wi-Fi, 4G, and slower networks.
+
+We record both sides of each call. The sender-side recording provides the original reference, while the receiver-side recording captures what actually arrives after Zalo processes and compresses the streams.
 ---
 
 ## Slide 7 – Sampling Strategy
